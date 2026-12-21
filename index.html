@@ -6,23 +6,19 @@
   <title>Abenteuer-Journal – Interaktive Geschichten</title>
   <meta name="theme-color" content="#0f172a" />
   <style>
-    /* =====================================================================
-       1. DESIGN & FARBWELT (Abenteuer-Journal: Dunkelblau/Schiefer + Pergament)
-       ===================================================================== */
     :root {
-      --bg-main: #0f172a;        /* Ruhiges Nachtblau */
-      --bg-card: #1e293b;        /* Schiefergrau für UI-Karten */
-      --bg-paper: #faf6ee;       /* Warmes Pergament für Lesetexte */
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-paper: #faf6ee;
       --text-light: #f8fafc;
       --text-muted: #94a3b8;
       --text-paper: #1e293b;
-      --accent: #f59e0b;         /* Bernstein-Gold */
+      --accent: #f59e0b;
       --accent-hover: #d97706;
-      --teal: #14b8a6;           /* Türkis für Aktionen */
-      --teal-dark: #0f766e;
+      --teal: #14b8a6;
       --danger: #ef4444;
-      --syl-1: #1d4ed8;          /* Silbenfarbe 1 (Erstleser) */
-      --syl-2: #b91c1c;          /* Silbenfarbe 2 (Erstleser) */
+      --syl-1: #1d4ed8;
+      --syl-2: #b91c1c;
       --radius: 16px;
     }
 
@@ -46,7 +42,6 @@
       padding: 16px;
     }
 
-    /* Header & Top-Bar */
     header {
       display: flex;
       justify-content: space-between;
@@ -144,7 +139,6 @@
       gap: 8px;
     }
 
-    /* Spieler-Auswahl */
     .player-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -190,7 +184,6 @@
       font-weight: 700;
     }
 
-    /* Tabs für Story-Start */
     .tabs {
       display: flex;
       gap: 8px;
@@ -211,7 +204,6 @@
       font-weight: 700;
     }
 
-    /* Themen-Karten */
     .topics-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -225,30 +217,4 @@
     }
 
     .topic-card {
-      background: rgba(255,255,255,0.05);
-      border: 2px solid transparent;
-      border-radius: 12px;
-      padding: 12px 14px;
-      text-align: left;
-      color: var(--text-light);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.95rem;
-    }
-
-    .topic-card.active {
-      border-color: var(--teal);
-      background: rgba(20, 184, 166, 0.14);
-    }
-
-    /* 3 Stichwörter */
-    .keywords-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 600px) {
-      .keywords-grid {
-        grid-template-columns:
+      background: rgba(255,255,255,0.0
