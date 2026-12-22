@@ -37,7 +37,7 @@
     }
 
     .container {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -69,6 +69,7 @@
       display: flex;
       gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     button {
@@ -128,6 +129,20 @@
       padding: 20px;
       margin-bottom: 16px;
       border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    /* Auto-Save Fortsetzen Banner */
+    .resume-banner {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(245, 158, 11, 0.18));
+      border: 2px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     h2 {
@@ -234,6 +249,16 @@
       background: rgba(20, 184, 166, 0.14);
     }
 
+    .topic-card.secret-topic {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .topic-card.secret-topic.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.22);
+    }
+
     .keywords-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -280,6 +305,7 @@
       background: rgba(245, 158, 11, 0.14);
     }
 
+    /* Rucksack-Auswahl & Eigenes Item */
     .items-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -310,6 +336,97 @@
       background: rgba(245, 158, 11, 0.18);
     }
 
+    .custom-item-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .selected-backpack-preview {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* =====================================================================
+       SCHATZ- & KARTEN-RAUM (INTERAKTIVE ABENTEUER-WELTKARTE)
+       ===================================================================== */
+    .treasure-map-board {
+      background: linear-gradient(160deg, #1b2838 0%, #0f172a 100%);
+      border: 2px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .map-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .map-region {
+      border-radius: 14px;
+      padding: 16px;
+      border: 2px dashed rgba(255,255,255,0.18);
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .map-region.unlocked {
+      border: 2px solid var(--accent);
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), rgba(20, 184, 166, 0.12));
+      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+    }
+
+    .region-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .region-icon {
+      font-size: 2.2rem;
+      filter: grayscale(100%) opacity(0.5);
+    }
+
+    .map-region.unlocked .region-icon {
+      filter: none;
+    }
+
+    .region-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+
+    .map-region.unlocked .region-title {
+      color: #fde68a;
+    }
+
+    .region-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       LESE-ANSICHT
+       ===================================================================== */
     .story-topbar {
       display: flex;
       justify-content: space-between;
@@ -505,7 +622,7 @@
       background: var(--bg-card);
       border-radius: var(--radius);
       padding: 22px;
-      max-width: 540px;
+      max-width: 560px;
       width: 100%;
       max-height: 85vh;
       overflow-y: auto;
@@ -550,14 +667,31 @@
 
 <div class="container">
   <header>
-    <div class="logo">🧭 Abenteuer-Journal</div>
+    <div class="logo" style="cursor:pointer;" onclick="backToHome()">🧭 Abenteuer-Journal</div>
     <div class="header-actions">
+      <button class="btn-ghost" style="border: 1px solid rgba(245,158,11,0.4);" onclick="openTreasureMap()">🗺️ Schatzkarte</button>
       <button class="btn-ghost" onclick="openTrophies()">🏆 Trophäen</button>
       <button class="btn-ghost" onclick="openSettings()">⚙️ Eltern-Setup</button>
     </div>
   </header>
 
+  <!-- =====================================================================
+       ANSICHT 1: START & ABENTEUER-BAUKASTEN
+       ===================================================================== -->
   <div id="view-setup">
+    <!-- AUTO-SAVE BANNER -->
+    <div id="resume-banner" class="resume-banner hidden">
+      <div>
+        <div style="font-weight: 800; color: #5eead4; font-size: 1rem;">💾 Laufendes Abenteuer gespeichert!</div>
+        <div id="resume-details" style="font-size: 0.88rem; color: var(--text-light); margin-top: 2px;"></div>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn-teal" onclick="resumeSavedAdventure()">▶️ Fortsetzen</button>
+        <button class="btn-ghost" onclick="discardSavedAdventure()">✖</button>
+      </div>
+    </div>
+
+    <!-- 1. Wer liest? -->
     <div class="card">
       <h2>1. Wer startet ins Abenteuer?</h2>
       <div class="player-grid" id="player-grid"></div>
@@ -566,6 +700,7 @@
       </div>
     </div>
 
+    <!-- 2. Geschichte wählen -->
     <div class="card">
       <h2>2. Wähle eure Mission</h2>
       <div class="tabs">
@@ -575,7 +710,8 @@
 
       <div id="panel-presets">
         <div class="topics-grid" id="topics-grid"></div>
-        <div style="margin-top: 10px; text-align: right;">
+        <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <span class="hint" id="unlocked-missions-hint"></span>
           <button class="btn-ghost" onclick="shuffleTopics()">🔄 Neue Ideen würfeln</button>
         </div>
       </div>
@@ -590,15 +726,25 @@
       </div>
     </div>
 
+    <!-- 3. Rucksack packen (1 bis 3 Gegenstände + eigenes Item) -->
     <div class="card">
-      <h2>3. Packt 3 Gegenstände in den Rucksack (<span id="item-count">0</span>/3)</h2>
+      <h2>3. Packt euren Rucksack (1 bis 3 Dinge · aktuell <span id="item-count">0</span>/3)</h2>
       <div class="items-grid" id="items-grid"></div>
+
+      <div class="custom-item-row">
+        <input type="text" id="custom-item-input" placeholder="Oder eigenes Ding eintippen (z.B. Kuschel-Drache, Laserschwert)..." maxlength="30" onkeydown="if(event.key==='Enter') addCustomItem()" />
+        <button class="btn-ghost" style="white-space: nowrap; background: rgba(20,184,166,0.2); color: #5eead4;" onclick="addCustomItem()">➕ Einpacken</button>
+      </div>
+
+      <div class="selected-backpack-preview" id="selected-backpack-preview"></div>
+
       <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
-        <span class="hint">Genau diese 3 Dinge helfen euch unterwegs!</span>
-        <button class="btn-ghost" onclick="shuffleItems()">🎲 Andere Gegenstände</button>
+        <span class="hint">Ihr könnt direkt mit 1, 2 oder 3 Gegenständen loslegen!</span>
+        <button class="btn-ghost" onclick="shuffleItems()">🎲 Neue Vorschläge</button>
       </div>
     </div>
 
+    <!-- 4. Länge wählen -->
     <div class="card">
       <h2>4. Wie lang soll das Abenteuer sein?</h2>
       <div class="length-toggle">
@@ -610,19 +756,45 @@
     <button class="btn-primary" id="btn-start" onclick="startAdventure()">🚀 Abenteuer starten!</button>
   </div>
 
+  <!-- =====================================================================
+       ANSICHT 2: SCHATZ- & KARTEN-RAUM
+       ===================================================================== -->
+  <div id="view-map" class="hidden">
+    <div class="treasure-map-board">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <h2 style="margin: 0; color: var(--accent);">🗺️ Schatz- & Karten-Raum</h2>
+          <div class="hint" id="map-player-status"></div>
+        </div>
+        <button class="btn-ghost" onclick="backToHome()">⬅ Zurück</button>
+      </div>
+
+      <div class="map-grid" id="map-regions-grid"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ANSICHT 3: LADEBILDSCHIRM
+       ===================================================================== -->
   <div id="view-loading" class="card loader hidden">
     <div class="spinner"></div>
     <div id="loading-text" style="font-size: 1.1rem; font-weight: 700;">Das Abenteuer wird geschrieben...</div>
     <div id="loading-sub" class="hint">Einen kleinen Moment Geduld</div>
   </div>
 
+  <!-- =====================================================================
+       ANSICHT 4: KAPITEL LESEN & ENTSCHEIDEN
+       ===================================================================== -->
   <div id="view-story" class="hidden">
     <div class="story-topbar">
-      <span class="chapter-pill" id="chapter-indicator">Kapitel 1 von 3</span>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span class="chapter-pill" id="chapter-indicator">Kapitel 1 von 3</span>
+        <span style="font-size: 0.8rem; color: #5eead4;">💾 Gespeichert</span>
+      </div>
       <div style="display: flex; gap: 6px; flex-wrap: wrap;">
         <button class="btn-ghost" id="btn-syllables" onclick="toggleSyllables()">🔤 Silben: AUS</button>
         <button class="btn-ghost" id="btn-tts" onclick="readFullChapter()">🔊 Vorlesen</button>
-        <button class="btn-ghost" onclick="abortAdventure()">✖ Abbrechen</button>
+        <button class="btn-ghost" onclick="abortAdventure()">✖ Beenden</button>
       </div>
     </div>
 
@@ -651,6 +823,9 @@
     </div>
   </div>
 
+  <!-- =====================================================================
+       ANSICHT 5: LESE-CHECK (QUIZ) & BELOHNUNG
+       ===================================================================== -->
   <div id="view-quiz" class="hidden">
     <div class="card">
       <h2>🧠 Kleiner Lese-Check</h2>
@@ -669,11 +844,15 @@
         <div style="font-weight: 800; color: var(--accent); font-size: 1.1rem;" id="reward-badge-name"></div>
         <div style="font-size: 0.9rem; margin-top: 4px;" id="reward-stars-earned"></div>
       </div>
-      <button class="btn-primary" onclick="backToHome()">🏠 Zurück zum Start</button>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn-teal" style="flex: 1;" onclick="openTreasureMap()">🗺️ Zur Schatzkarte</button>
+        <button class="btn-primary" style="flex: 1;" onclick="backToHome()">🏠 Zum Start</button>
+      </div>
     </div>
   </div>
 </div>
 
+<!-- MODAL: ELTERN-SETUP -->
 <div class="modal-backdrop" id="modal-settings">
   <div class="modal">
     <h2>⚙️ Eltern-Setup</h2>
@@ -694,6 +873,7 @@
   </div>
 </div>
 
+<!-- MODAL: TROPHÄEN-SCHRANK -->
 <div class="modal-backdrop" id="modal-trophies">
   <div class="modal">
     <h2>🏆 Trophäen & Sterne-Konto</h2>
@@ -701,7 +881,7 @@
     <h3 style="font-size: 1rem; margin-bottom: 8px;">Gesammelte Abzeichen:</h3>
     <div id="trophy-list"></div>
     <div style="display: flex; justify-content: space-between; margin-top: 18px;">
-      <button class="btn-ghost" style="color: var(--danger); font-size: 0.8rem;" onclick="resetProgress()">Sterne zurücksetzen</button>
+      <button class="btn-ghost" style="color: var(--danger); font-size: 0.8rem;" onclick="resetProgress()">Alles zurücksetzen</button>
       <button class="btn-teal" onclick="closeModals()">Fertig</button>
     </div>
   </div>
@@ -747,6 +927,58 @@ const ALL_ITEMS = [
   { icon: '🛡️', name: 'Unsichtbarkeits-Umhang' }
 ];
 
+/* SCHATZKARTEN-GEBIETE (Freischaltbar mit verdienten Sternen) */
+const MAP_REGIONS = [
+  {
+    id: 'volcano',
+    icon: '🌋',
+    name: 'Die glühende Vulkan-Insel',
+    cost: 20,
+    desc: 'Ein brodelnder Krater voller geheimer Lavatunnel und Feuer-Kristalle.',
+    secretMission: 'Geheim-Mission: Das Herz des Feuer-Vulkans'
+  },
+  {
+    id: 'reef',
+    icon: '🐙',
+    name: 'Das versunkene Geister-Riff',
+    cost: 30,
+    desc: 'Tief unter dem Meer liegt ein altes Wrack mit leuchtenden Tiefsee-Wesen.',
+    secretMission: 'Geheim-Mission: Der Schatz des Riesen-Kraken'
+  },
+  {
+    id: 'moonbase',
+    icon: '🛸',
+    name: 'Die geheime Mond-Basis Alpha',
+    cost: 40,
+    desc: 'Auf der dunklen Seite des Mondes blinkt ein rätselhaftes Notsignal.',
+    secretMission: 'Geheim-Mission: Rettungsflug zur Mond-Basis'
+  },
+  {
+    id: 'cloudcastle',
+    icon: '☁️',
+    name: 'Die schwebende Wolken-Festung',
+    cost: 50,
+    desc: 'Hoch über den Gewitterwolken bewachen Wind-Ritter eine uralte Himmelskarte.',
+    secretMission: 'Geheim-Mission: Das Geheimnis der Wolken-Festung'
+  },
+  {
+    id: 'cyberjungle',
+    icon: '🦾',
+    name: 'Der vergessene Roboter-Dschungel',
+    cost: 60,
+    desc: 'Zwischen Riesenfarnen leben antike Tier-Roboter aus einer anderen Zeit.',
+    secretMission: 'Geheim-Mission: Der Code des Dino-Roboters'
+  },
+  {
+    id: 'crystalcave',
+    icon: '💎',
+    name: 'Die Zeitreise-Kristallhöhle',
+    cost: 80,
+    desc: 'Jeder Kristall in dieser Höhle öffnet ein Portal in eine andere Epoche.',
+    secretMission: 'Geheim-Mission: Wettlauf durch die Zeit-Portale'
+  }
+];
+
 let state = {
   apiKey: localStorage.getItem('adv_api_key') || '',
   model: localStorage.getItem('adv_model') || 'gemini-3-flash-preview',
@@ -761,8 +993,14 @@ let state = {
   syllablesOn: false,
   storyHistory: [],
   currentChapterData: null,
-  progress: JSON.parse(localStorage.getItem('adv_progress') || '{"stars":{"felix":0,"benni":0,"olli":0,"team":0},"badges":[]}')
+  activeThemeText: '',
+  progress: JSON.parse(localStorage.getItem('adv_progress') || '{"stars":{"felix":0,"benni":0,"olli":0,"team":0},"badges":[],"unlockedRegions":{"felix":[],"benni":[],"olli":[],"team":[]}}')
 };
+
+// Migration für bestehende Speicherstände ohne unlockedRegions
+if (!state.progress.unlockedRegions) {
+  state.progress.unlockedRegions = { felix: [], benni: [], olli: [], team: [] };
+}
 
 let timerInterval = null;
 
@@ -771,6 +1009,7 @@ window.addEventListener('DOMContentLoaded', () => {
   shuffleTopics();
   shuffleItems();
   selectPlayer('felix');
+  checkSavedAdventure();
   if (!state.apiKey) {
     setTimeout(() => openSettings(), 400);
   }
@@ -780,6 +1019,76 @@ function saveProgress() {
   localStorage.setItem('adv_progress', JSON.stringify(state.progress));
 }
 
+/* =========================================================================
+   AUTO-SAVE FUNKTIONEN (Zwischenspeicherung nach jedem Kapitel)
+   ========================================================================= */
+function saveCurrentAdventure() {
+  const snapshot = {
+    selectedPlayer: state.selectedPlayer,
+    selectedItems: state.selectedItems,
+    totalChapters: state.totalChapters,
+    currentChapter: state.currentChapter,
+    syllablesOn: state.syllablesOn,
+    storyHistory: state.storyHistory,
+    currentChapterData: state.currentChapterData,
+    activeThemeText: state.activeThemeText,
+    savedAt: new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })
+  };
+  localStorage.setItem('adv_autosave', JSON.stringify(snapshot));
+}
+
+function clearSavedAdventure() {
+  localStorage.removeItem('adv_autosave');
+  document.getElementById('resume-banner').classList.add('hidden');
+}
+
+function checkSavedAdventure() {
+  const raw = localStorage.getItem('adv_autosave');
+  const banner = document.getElementById('resume-banner');
+  if (!raw) {
+    banner.classList.add('hidden');
+    return;
+  }
+  try {
+    const snap = JSON.parse(raw);
+    const playerObj = PLAYERS.find(p => p.id === snap.selectedPlayer) || PLAYERS[0];
+    document.getElementById('resume-details').textContent =
+      `${playerObj.name} · Kapitel ${snap.currentChapter} von ${snap.totalChapters} („${(snap.currentChapterData.title || '').replace(/\|/g, '')}“)`;
+    banner.classList.remove('hidden');
+  } catch (e) {
+    clearSavedAdventure();
+  }
+}
+
+function resumeSavedAdventure() {
+  const raw = localStorage.getItem('adv_autosave');
+  if (!raw) return;
+  try {
+    const snap = JSON.parse(raw);
+    state.selectedPlayer = snap.selectedPlayer;
+    state.selectedItems = snap.selectedItems || [];
+    state.totalChapters = snap.totalChapters || 3;
+    state.currentChapter = snap.currentChapter || 1;
+    state.syllablesOn = !!snap.syllablesOn;
+    state.storyHistory = snap.storyHistory || [];
+    state.currentChapterData = snap.currentChapterData;
+    state.activeThemeText = snap.activeThemeText || '';
+    renderChapter(state.currentChapterData, true);
+  } catch (e) {
+    alert('Der gespeicherte Spielstand konnte nicht geladen werden.');
+    clearSavedAdventure();
+  }
+}
+
+function discardSavedAdventure() {
+  if (confirm('Gespeichertes Abenteuer wirklich löschen?')) {
+    clearSavedAdventure();
+  }
+}
+
+/* =========================================================================
+   STARTBILDSCHIRM & FLEXIBLER RUCKSACK
+   ========================================================================= */
 function renderPlayers() {
   const grid = document.getElementById('player-grid');
   grid.innerHTML = PLAYERS.map(p => `
@@ -804,6 +1113,7 @@ function selectPlayer(id) {
     felixInfo.classList.add('hidden');
     state.syllablesOn = false;
   }
+  shuffleTopics();
 }
 
 function switchStoryTab(tab) {
@@ -814,17 +1124,31 @@ function switchStoryTab(tab) {
   document.getElementById('panel-keywords').classList.toggle('hidden', tab !== 'keywords');
 }
 
+function getUnlockedSecretTopics() {
+  const unlockedIds = state.progress.unlockedRegions[state.selectedPlayer] || [];
+  return MAP_REGIONS
+    .filter(r => unlockedIds.includes(r.id))
+    .map(r => ({ icon: r.icon, title: r.secretMission, isSecret: true }));
+}
+
 function shuffleTopics() {
-  const shuffled = [...ALL_TOPICS].sort(() => 0.5 - Math.random());
-  state.displayedTopics = shuffled.slice(0, 6);
+  const secrets = getUnlockedSecretTopics();
+  const shuffledNormal = [...ALL_TOPICS].sort(() => 0.5 - Math.random());
+  const normalCount = Math.max(2, 6 - secrets.length);
+  state.displayedTopics = [...secrets, ...shuffledNormal.slice(0, normalCount)];
   state.selectedTopic = state.displayedTopics[0];
   renderTopics();
+
+  const hintEl = document.getElementById('unlocked-missions-hint');
+  hintEl.textContent = secrets.length > 0
+    ? `✨ ${secrets.length} freigeschaltete Geheim-Mission(en) verfügbar!`
+    : '💡 Tipp: Schalte auf der Schatzkarte neue Geheim-Missionen frei!';
 }
 
 function renderTopics() {
   const grid = document.getElementById('topics-grid');
   grid.innerHTML = state.displayedTopics.map((t, idx) => `
-    <button class="topic-card ${state.selectedTopic && state.selectedTopic.title === t.title ? 'active' : ''}" onclick="selectTopic(${idx})">
+    <button class="topic-card ${t.isSecret ? 'secret-topic' : ''} ${state.selectedTopic && state.selectedTopic.title === t.title ? 'active' : ''}" onclick="selectTopic(${idx})">
       <span style="font-size:1.4rem;">${t.icon}</span>
       <span>${t.title}</span>
     </button>
@@ -839,7 +1163,6 @@ function selectTopic(idx) {
 function shuffleItems() {
   const shuffled = [...ALL_ITEMS].sort(() => 0.5 - Math.random());
   state.displayedItems = shuffled.slice(0, 9);
-  state.selectedItems = [];
   renderItems();
 }
 
@@ -855,6 +1178,17 @@ function renderItems() {
       </button>
     `;
   }).join('');
+
+  const preview = document.getElementById('selected-backpack-preview');
+  if (state.selectedItems.length === 0) {
+    preview.innerHTML = '<span class="hint">Rucksack ist noch leer – tippe 1 bis 3 Gegenstände an oder schreibe selbst einen hinein.</span>';
+  } else {
+    preview.innerHTML = state.selectedItems.map((item, idx) => `
+      <span class="backpack-chip" style="cursor:pointer;" onclick="removeSelectedItem(${idx})" title="Antippen zum Entfernen">
+        ${item.icon} ${item.name} ✖
+      </span>
+    `).join('');
+  }
 }
 
 function toggleItem(idx) {
@@ -871,12 +1205,113 @@ function toggleItem(idx) {
   renderItems();
 }
 
+function addCustomItem() {
+  const input = document.getElementById('custom-item-input');
+  const val = input.value.trim();
+  if (!val) return;
+  if (state.selectedItems.some(i => i.name.toLowerCase() === val.toLowerCase())) {
+    input.value = '';
+    return;
+  }
+  if (state.selectedItems.length >= 3) {
+    state.selectedItems.shift();
+  }
+  state.selectedItems.push({ icon: '🎒', name: val });
+  input.value = '';
+  renderItems();
+}
+
+function removeSelectedItem(idx) {
+  state.selectedItems.splice(idx, 1);
+  renderItems();
+}
+
 function setLength(len) {
   state.totalChapters = len;
   document.getElementById('len-3').classList.toggle('active', len === 3);
   document.getElementById('len-5').classList.toggle('active', len === 5);
 }
 
+/* =========================================================================
+   SCHATZ- & KARTEN-RAUM LOGIK
+   ========================================================================= */
+function openTreasureMap() {
+  window.speechSynthesis.cancel();
+  showView('view-map');
+  renderTreasureMap();
+}
+
+function renderTreasureMap() {
+  const player = PLAYERS.find(p => p.id === state.selectedPlayer);
+  const currentStars = state.progress.stars[state.selectedPlayer] || 0;
+  const unlockedList = state.progress.unlockedRegions[state.selectedPlayer] || [];
+
+  document.getElementById('map-player-status').innerHTML =
+    `Schatzkarte von <strong>${player.name}</strong> · Verfügbare Sterne: <strong style="color:var(--accent);">⭐ ${currentStars}</strong>`;
+
+  document.getElementById('map-regions-grid').innerHTML = MAP_REGIONS.map(region => {
+    const isUnlocked = unlockedList.includes(region.id);
+    const canAfford = currentStars >= region.cost;
+
+    return `
+      <div class="map-region ${isUnlocked ? 'unlocked' : ''}">
+        <div>
+          <div class="region-header">
+            <div class="region-icon">${region.icon}</div>
+            <div>
+              <div class="region-title">${region.name}</div>
+              <div style="font-size:0.8rem; color:${isUnlocked ? '#5eead4' : '#f59e0b'}; font-weight:700;">
+                ${isUnlocked ? '✅ Gebiet erforscht!' : `🔒 Freischalten für ${region.cost} ⭐`}
+              </div>
+            </div>
+          </div>
+          <p class="region-desc" style="margin: 10px 0 0 0;">${region.desc}</p>
+        </div>
+        <div>
+          ${isUnlocked
+            ? `<button class="btn-teal" style="width:100%; font-size:0.9rem;" onclick="startSecretMission('${region.id}')">🚀 ${region.secretMission}</button>`
+            : `<button class="btn-primary" style="padding:10px; font-size:0.92rem;" ${canAfford ? '' : 'disabled'} onclick="unlockRegion('${region.id}')">
+                ${canAfford ? `✨ Jetzt freischalten (${region.cost} ⭐)` : `Noch ${region.cost - currentStars} ⭐ sammeln`}
+               </button>`
+          }
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function unlockRegion(regionId) {
+  const region = MAP_REGIONS.find(r => r.id === regionId);
+  if (!region) return;
+  const currentStars = state.progress.stars[state.selectedPlayer] || 0;
+  if (currentStars < region.cost) return;
+
+  state.progress.stars[state.selectedPlayer] = currentStars - region.cost;
+  if (!state.progress.unlockedRegions[state.selectedPlayer].includes(regionId)) {
+    state.progress.unlockedRegions[state.selectedPlayer].push(regionId);
+  }
+  saveProgress();
+  renderPlayers();
+  renderTreasureMap();
+}
+
+function startSecretMission(regionId) {
+  const region = MAP_REGIONS.find(r => r.id === regionId);
+  if (!region) return;
+  switchStoryTab('presets');
+  const secretTopic = { icon: region.icon, title: region.secretMission, isSecret: true };
+  if (!state.displayedTopics.some(t => t.title === secretTopic.title)) {
+    state.displayedTopics.unshift(secretTopic);
+  }
+  state.selectedTopic = secretTopic;
+  renderTopics();
+  showView('view-setup');
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+/* =========================================================================
+   GEMINI KI-STEUERUNG MIT AUTO-RETRY (503), TIMEOUT & MODELL-FALLBACK
+   ========================================================================= */
 async function fetchWithTimeout(url, options, timeoutMs = 20000) {
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), timeoutMs);
@@ -958,7 +1393,7 @@ function getHeroDescription() {
   return 'Olli';
 }
 
-function getThemeDescription() {
+function buildThemeDescription() {
   if (state.storyTab === 'keywords') {
     const w1 = document.getElementById('kw1').value.trim() || 'Geheimnis';
     const w2 = document.getElementById('kw2').value.trim() || 'Freunde';
@@ -969,13 +1404,14 @@ function getThemeDescription() {
 }
 
 async function startAdventure() {
-  if (state.selectedItems.length !== 3) {
-    alert('Bitte wählt genau 3 Gegenstände für euren Rucksack aus!');
+  if (state.selectedItems.length < 1 || state.selectedItems.length > 3) {
+    alert('Bitte packt mindestens 1 (und maximal 3) Gegenstände in euren Rucksack!');
     return;
   }
 
   state.currentChapter = 1;
   state.storyHistory = [];
+  state.activeThemeText = buildThemeDescription();
   await generateChapter(null);
 }
 
@@ -1009,7 +1445,7 @@ async function generateChapter(chosenOption) {
   const prompt = `
 Du bist ein spannender, humorvoller Kinderbuch-Autor.
 Hauptfigur(en): ${getHeroDescription()}.
-Setting/Idee: ${getThemeDescription()}.
+Setting/Idee: ${state.activeThemeText}.
 Rucksack-Gegenstände (müssen sinnvoll im Verlauf der Geschichte eingesetzt werden!): ${itemsText}.
 Aktuelles Kapitel: ${state.currentChapter} von ${state.totalChapters}.
 ${isFinal ? 'DIES IST DAS FINALE KAPITEL! Führe das Abenteuer zu einem glücklichen, spannenden Abschluss.' : 'Beende das Kapitel mit einer spannenden Situation und 3 verschiedenen Handlungsmöglichkeiten (A, B, C), bei denen die Rucksack-Gegenstände genutzt werden können.'}
@@ -1036,14 +1472,20 @@ Antworte ausschließlich als gültiges JSON-Objekt mit genau diesem Schema:
   try {
     const chapterData = await callGemini(prompt);
     state.currentChapterData = chapterData;
-    renderChapter(chapterData);
+    saveCurrentAdventure();
+    renderChapter(chapterData, false);
   } catch (e) {
     alert('Fehler beim Laden der Geschichte: ' + e.message);
-    showView('view-setup');
+    if (state.currentChapter > 1 && state.currentChapterData) {
+      // Bei Abbruch mitten im Spiel bleibt das vorherige Kapitel erhalten!
+      renderChapter(state.currentChapterData, true);
+    } else {
+      showView('view-setup');
+    }
   }
 }
 
-function renderChapter(data) {
+function renderChapter(data, isResumed) {
   window.speechSynthesis.cancel();
   showView('view-story');
 
@@ -1081,7 +1523,9 @@ function renderChapter(data) {
     `).join('');
   }
 
-  startReadingTimer(playerObj.firstReader ? 15 : 22);
+  // Bei fortgesetztem Spielstand kurzer Timer (5 Sek.), sonst regulärer Lesetimer
+  const waitSecs = isResumed ? 5 : (playerObj.firstReader ? 15 : 22);
+  startReadingTimer(waitSecs);
 }
 
 function renderFormattedStoryText(rawText) {
@@ -1189,13 +1633,16 @@ async function chooseOption(idx) {
 }
 
 function abortAdventure() {
-  if (confirm('Möchtest du das aktuelle Abenteuer wirklich abbrechen?')) {
+  if (confirm('Möchtest du zum Start zurückkehren? (Dein aktueller Fortschritt bleibt gespeichert, falls du später weiterspielen möchtest.)')) {
     clearInterval(timerInterval);
     window.speechSynthesis.cancel();
-    showView('view-setup');
+    backToHome();
   }
 }
 
+/* =========================================================================
+   QUIZ & BELOHNUNG
+   ========================================================================= */
 let quizAnswers = [];
 
 function startQuiz() {
@@ -1238,6 +1685,9 @@ function evaluateQuiz() {
     if (quizAnswers[idx] === q.correctIndex) correct++;
   });
 
+  // Nach Abschluss des Final-Quiz wird der Auto-Save-Speicherstand gelöscht
+  clearSavedAdventure();
+
   const playerObj = PLAYERS.find(p => p.id === state.selectedPlayer);
   const minNeeded = playerObj.firstReader ? 1 : 2;
   const passed = correct >= minNeeded;
@@ -1272,11 +1722,12 @@ function evaluateQuiz() {
 
 function backToHome() {
   renderPlayers();
+  checkSavedAdventure();
   showView('view-setup');
 }
 
 function showView(viewId) {
-  ['view-setup', 'view-loading', 'view-story', 'view-quiz', 'view-reward'].forEach(id => {
+  ['view-setup', 'view-map', 'view-loading', 'view-story', 'view-quiz', 'view-reward'].forEach(id => {
     document.getElementById(id).classList.toggle('hidden', id !== viewId);
   });
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1322,8 +1773,12 @@ function openTrophies() {
 }
 
 function resetProgress() {
-  if (confirm('Wirklich alle Sterne und Abzeichen auf 0 zurücksetzen?')) {
-    state.progress = { stars: { felix: 0, benni: 0, olli: 0, team: 0 }, badges: [] };
+  if (confirm('Wirklich alle Sterne, Abzeichen und freigeschalteten Schatzkarten-Gebiete zurücksetzen?')) {
+    state.progress = {
+      stars: { felix: 0, benni: 0, olli: 0, team: 0 },
+      badges: [],
+      unlockedRegions: { felix: [], benni: [], olli: [], team: [] }
+    };
     saveProgress();
     renderPlayers();
     openTrophies();
