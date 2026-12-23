@@ -131,7 +131,6 @@
       border: 1px solid rgba(255,255,255,0.07);
     }
 
-    /* Auto-Save Fortsetzen Banner */
     .resume-banner {
       background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(245, 158, 11, 0.18));
       border: 2px solid var(--teal);
@@ -271,7 +270,7 @@
       }
     }
 
-    input[type="text"], input[type="password"] {
+    input[type="text"], input[type="password"], select {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
@@ -279,9 +278,10 @@
       background: #0f172a;
       color: var(--text-light);
       font-size: 1rem;
+      font-family: inherit;
     }
 
-    input:focus {
+    input:focus, select:focus {
       outline: none;
       border-color: var(--accent);
     }
@@ -305,7 +305,6 @@
       background: rgba(245, 158, 11, 0.14);
     }
 
-    /* Rucksack-Auswahl & Eigenes Item */
     .items-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -351,9 +350,7 @@
       border-top: 1px solid rgba(255,255,255,0.08);
     }
 
-    /* =====================================================================
-       SCHATZ- & KARTEN-RAUM (INTERAKTIVE ABENTEUER-WELTKARTE)
-       ===================================================================== */
+    /* SCHATZ- & KARTEN-RAUM */
     .treasure-map-board {
       background: linear-gradient(160deg, #1b2838 0%, #0f172a 100%);
       border: 2px solid rgba(245, 158, 11, 0.35);
@@ -424,9 +421,7 @@
       color: var(--text-muted);
     }
 
-    /* =====================================================================
-       LESE-ANSICHT
-       ===================================================================== */
+    /* LESE-ANSICHT */
     .story-topbar {
       display: flex;
       justify-content: space-between;
@@ -624,7 +619,7 @@
       padding: 22px;
       max-width: 560px;
       width: 100%;
-      max-height: 85vh;
+      max-height: 88vh;
       overflow-y: auto;
       border: 1px solid rgba(255,255,255,0.12);
     }
@@ -675,11 +670,8 @@
     </div>
   </header>
 
-  <!-- =====================================================================
-       ANSICHT 1: START & ABENTEUER-BAUKASTEN
-       ===================================================================== -->
+  <!-- ANSICHT 1: START & ABENTEUER-BAUKASTEN -->
   <div id="view-setup">
-    <!-- AUTO-SAVE BANNER -->
     <div id="resume-banner" class="resume-banner hidden">
       <div>
         <div style="font-weight: 800; color: #5eead4; font-size: 1rem;">💾 Laufendes Abenteuer gespeichert!</div>
@@ -691,7 +683,6 @@
       </div>
     </div>
 
-    <!-- 1. Wer liest? -->
     <div class="card">
       <h2>1. Wer startet ins Abenteuer?</h2>
       <div class="player-grid" id="player-grid"></div>
@@ -700,7 +691,6 @@
       </div>
     </div>
 
-    <!-- 2. Geschichte wählen -->
     <div class="card">
       <h2>2. Wähle eure Mission</h2>
       <div class="tabs">
@@ -718,15 +708,14 @@
 
       <div id="panel-keywords" class="hidden">
         <div class="keywords-grid">
-          <input type="text" id="kw1" placeholder="1. Wort (z.B. Ninja)" maxlength="25" />
-          <input type="text" id="kw2" placeholder="2. Wort (z.B. Fußball)" maxlength="25" />
+          <input type="text" id="kw1" placeholder="1. Wort (z.B. Fußball)" maxlength="25" />
+          <input type="text" id="kw2" placeholder="2. Wort (z.B. Geheimtür)" maxlength="25" />
           <input type="text" id="kw3" placeholder="3. Wort (z.B. Baumhaus)" maxlength="25" />
         </div>
-        <div class="hint">Die KI baut aus euren drei Wörtern eine spannende Geschichte!</div>
+        <div class="hint">Die KI baut aus euren drei Wörtern eine spannende, logische Geschichte!</div>
       </div>
     </div>
 
-    <!-- 3. Rucksack packen (1 bis 3 Gegenstände + eigenes Item) -->
     <div class="card">
       <h2>3. Packt euren Rucksack (1 bis 3 Dinge · aktuell <span id="item-count">0</span>/3)</h2>
       <div class="items-grid" id="items-grid"></div>
@@ -744,7 +733,6 @@
       </div>
     </div>
 
-    <!-- 4. Länge wählen -->
     <div class="card">
       <h2>4. Wie lang soll das Abenteuer sein?</h2>
       <div class="length-toggle">
@@ -756,9 +744,7 @@
     <button class="btn-primary" id="btn-start" onclick="startAdventure()">🚀 Abenteuer starten!</button>
   </div>
 
-  <!-- =====================================================================
-       ANSICHT 2: SCHATZ- & KARTEN-RAUM
-       ===================================================================== -->
+  <!-- ANSICHT 2: SCHATZ- & KARTEN-RAUM -->
   <div id="view-map" class="hidden">
     <div class="treasure-map-board">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
@@ -768,23 +754,18 @@
         </div>
         <button class="btn-ghost" onclick="backToHome()">⬅ Zurück</button>
       </div>
-
       <div class="map-grid" id="map-regions-grid"></div>
     </div>
   </div>
 
-  <!-- =====================================================================
-       ANSICHT 3: LADEBILDSCHIRM
-       ===================================================================== -->
+  <!-- ANSICHT 3: LADEBILDSCHIRM -->
   <div id="view-loading" class="card loader hidden">
     <div class="spinner"></div>
     <div id="loading-text" style="font-size: 1.1rem; font-weight: 700;">Das Abenteuer wird geschrieben...</div>
     <div id="loading-sub" class="hint">Einen kleinen Moment Geduld</div>
   </div>
 
-  <!-- =====================================================================
-       ANSICHT 4: KAPITEL LESEN & ENTSCHEIDEN
-       ===================================================================== -->
+  <!-- ANSICHT 4: KAPITEL LESEN & ENTSCHEIDEN -->
   <div id="view-story" class="hidden">
     <div class="story-topbar">
       <div style="display: flex; align-items: center; gap: 8px;">
@@ -823,9 +804,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       ANSICHT 5: LESE-CHECK (QUIZ) & BELOHNUNG
-       ===================================================================== -->
+  <!-- ANSICHT 5: LESE-CHECK (QUIZ) & BELOHNUNG -->
   <div id="view-quiz" class="hidden">
     <div class="card">
       <h2>🧠 Kleiner Lese-Check</h2>
@@ -852,20 +831,36 @@
   </div>
 </div>
 
-<!-- MODAL: ELTERN-SETUP -->
+<!-- MODAL: ELTERN-SETUP MIT DROPDOWN -->
 <div class="modal-backdrop" id="modal-settings">
   <div class="modal">
     <h2>⚙️ Eltern-Setup</h2>
     <p class="hint">Hier hinterlegst du einmalig deinen kostenlosen Google Gemini API Key. Er wird nur lokal auf diesem Gerät gespeichert.</p>
+
     <div style="margin: 14px 0;">
       <label style="display:block; margin-bottom:6px; font-weight:600;">Gemini API Key:</label>
       <input type="text" id="input-api-key" placeholder="AQ.Ab8... oder AIzaSy..." autocomplete="off" />
     </div>
+
     <div style="margin: 14px 0;">
-      <label style="display:block; margin-bottom:6px; font-weight:600;">Primäres KI-Modell:</label>
-      <input type="text" id="input-model" value="gemini-3-flash-preview" />
-      <div class="hint">Standard: <code>gemini-3-flash-preview</code> (inkl. automatischem 503-Retry & Fallback)</div>
+      <label style="display:block; margin-bottom:6px; font-weight:600;">Bevorzugtes KI-Modell (1. Wahl):</label>
+      <select id="select-model" onchange="handleModelDropdownChange()">
+        <option value="gemini-3.8-flash">⭐ Gemini 3.8 Flash (Beste Qualität · Empfohlen)</option>
+        <option value="gemini-3.6-flash">🚀 Gemini 3.6 Flash (Sehr stark & stabil)</option>
+        <option value="gemini-3-flash-preview">🧪 Gemini 3 Flash Preview (Bewährt)</option>
+        <option value="gemini-3.5-flash-lite">⚡ Gemini 3.5 Flash-Lite (Nur für Notfälle · einfacher)</option>
+        <option value="__custom__">✍️ Eigenen Modellnamen eingeben...</option>
+      </select>
+
+      <div id="custom-model-wrapper" class="hidden" style="margin-top: 8px;">
+        <input type="text" id="input-custom-model" placeholder="z.B. gemini-4-flash" />
+      </div>
+
+      <div class="hint" style="margin-top: 8px; line-height: 1.4;">
+        🛡️ <strong>Automatischer Ausweich-Schutz:</strong> Falls deine 1. Wahl kurz überlastet ist (Timeout 12 Sek.), probiert die App automatisch die übrigen starken Flash-Modelle durch – und nutzt <em>Flash-Lite</em> erst ganz zum Schluss als letzten Rettungsanker.
+      </div>
     </div>
+
     <div style="display: flex; gap: 10px; margin-top: 18px;">
       <button class="btn-teal" style="flex:1;" onclick="saveSettings()">💾 Speichern</button>
       <button class="btn-ghost" onclick="closeModals()">Schließen</button>
@@ -888,6 +883,13 @@
 </div>
 
 <script>
+const PRESET_MODELS = [
+  'gemini-3.8-flash',
+  'gemini-3.6-flash',
+  'gemini-3-flash-preview',
+  'gemini-3.5-flash-lite'
+];
+
 const PLAYERS = [
   { id: 'felix', name: 'Felix', label: '1. Klasse · Erstleser', firstReader: true },
   { id: 'benni', name: 'Benni', label: 'Abenteurer', firstReader: false },
@@ -896,18 +898,18 @@ const PLAYERS = [
 ];
 
 const ALL_TOPICS = [
-  { icon: '🚀', title: 'Die geheime Raumstation' },
-  { icon: '⚽', title: 'Der verschwundene Meisterschafts-Pokal' },
-  { icon: '🏰', title: 'Das Rätsel der alten Ritterburg' },
-  { icon: '🦖', title: 'Spuren im Dinosaurier-Tal' },
-  { icon: '🎢', title: 'Nachts im verlassenen Freizeitpark' },
-  { icon: '🌊', title: 'Die versunkene Unterwasser-Basis' },
-  { icon: '🕵️', title: 'Der Fall der unsichtbaren Diebe' },
-  { icon: '🌋', title: 'Expedition zur Vulkan-Insel' },
-  { icon: '🤖', title: 'Aufstand der verrückten Roboter' },
-  { icon: '🏴‍☠️', title: 'Die Schatzkarte des Piraten-Käpt’ns' },
-  { icon: '🌲', title: 'Das Baumhaus im Zauberwald' },
-  { icon: '🚂', title: 'Der Geisterzug um Mitternacht' }
+  { icon: '⚽', title: 'Das große Fußballturnier – Finale um den Pokal' },
+  { icon: '🕵️', title: 'Der Fall des verschwundenen Meisterschafts-Pokals' },
+  { icon: '🏎️', title: 'Das rasante Seifenkisten-Rennen am Waldberg' },
+  { icon: '🏰', title: 'Die geheime Kammer der alten Ritterburg' },
+  { icon: '🚀', title: 'Rätsel auf der Forschungs-Raumstation' },
+  { icon: '🦖', title: 'Spurensuche im geheimnisvollen Dino-Tal' },
+  { icon: '🎢', title: 'Geheime Hinweise im verlassenen Freizeitpark' },
+  { icon: '🌊', title: 'Expedition zur versunkenen Unterwasser-Station' },
+  { icon: '🏴‍☠️', title: 'Die verschlüsselte Schatzkarte am Leuchtturm' },
+  { icon: '🌲', title: 'Das Rätsel um das verschlossene Baumhaus' },
+  { icon: '🚴', title: 'Die große Fahrrad-Schnitzeljagd durch die Stadt' },
+  { icon: '🚂', title: 'Der geheimnisvolle Nachtzug ohne Fahrplan' }
 ];
 
 const ALL_ITEMS = [
@@ -915,73 +917,72 @@ const ALL_ITEMS = [
   { icon: '🪝', name: 'Enterhaken-Seil' },
   { icon: '📻', name: 'Profi-Funkgerät' },
   { icon: '🥨', name: 'Laugenbrezel-Vorrat' },
-  { icon: '🧭', name: 'Magischer Kompass' },
+  { icon: '🧭', name: 'Präzisions-Kompass' },
   { icon: '🚁', name: 'Mini-Kamera-Drohne' },
   { icon: '🔧', name: 'Universal-Schraubenschlüssel' },
   { icon: '🕶️', name: 'Nachtsicht-Brille' },
   { icon: '🧪', name: 'Super-Kleber' },
-  { icon: '🛹', name: 'Turbo-Skateboard' },
+  { icon: '⚽', name: 'Profi-Matchball' },
   { icon: '🗝️', name: 'Dietrich-Set' },
-  { icon: '🧲', name: 'Riesen-Magnet' },
-  { icon: '🍬', name: 'Gummibärchen-Katapult' },
-  { icon: '🛡️', name: 'Unsichtbarkeits-Umhang' }
+  { icon: '🧲', name: 'Starker Teleskop-Magnet' },
+  { icon: '🔍', name: 'Detektiv-Lupe & UV-Licht' },
+  { icon: '⏱️', name: 'Stoppuhr & Maßband' }
 ];
 
-/* SCHATZKARTEN-GEBIETE (Freischaltbar mit verdienten Sternen) */
 const MAP_REGIONS = [
   {
     id: 'volcano',
     icon: '🌋',
     name: 'Die glühende Vulkan-Insel',
     cost: 20,
-    desc: 'Ein brodelnder Krater voller geheimer Lavatunnel und Feuer-Kristalle.',
-    secretMission: 'Geheim-Mission: Das Herz des Feuer-Vulkans'
+    desc: 'Ein brodelnder Krater voller geheimer Lavatunnel und rätselhafter Kristalle.',
+    secretMission: 'Geheim-Mission: Das Rätsel der unterirdischen Lavatunnel'
   },
   {
     id: 'reef',
     icon: '🐙',
     name: 'Das versunkene Geister-Riff',
     cost: 30,
-    desc: 'Tief unter dem Meer liegt ein altes Wrack mit leuchtenden Tiefsee-Wesen.',
-    secretMission: 'Geheim-Mission: Der Schatz des Riesen-Kraken'
+    desc: 'Tief unter dem Meer liegt ein altes Forschungsschiff mit verschlossenen Tresoren.',
+    secretMission: 'Geheim-Mission: Der Tresor des alten Forschungsschiffs'
   },
   {
     id: 'moonbase',
     icon: '🛸',
     name: 'Die geheime Mond-Basis Alpha',
     cost: 40,
-    desc: 'Auf der dunklen Seite des Mondes blinkt ein rätselhaftes Notsignal.',
-    secretMission: 'Geheim-Mission: Rettungsflug zur Mond-Basis'
+    desc: 'Auf der dunklen Seite des Mondes blinkt ein verschlüsseltes Notsignal.',
+    secretMission: 'Geheim-Mission: Das verschlüsselte Signal der Mond-Basis'
   },
   {
     id: 'cloudcastle',
     icon: '☁️',
     name: 'Die schwebende Wolken-Festung',
     cost: 50,
-    desc: 'Hoch über den Gewitterwolken bewachen Wind-Ritter eine uralte Himmelskarte.',
-    secretMission: 'Geheim-Mission: Das Geheimnis der Wolken-Festung'
+    desc: 'Hoch über den Wolken warten knifflige Mechanik-Rätsel und eine alte Himmelskarte.',
+    secretMission: 'Geheim-Mission: Das Uhrenwerk der Wolken-Festung'
   },
   {
-    id: 'cyberjungle',
-    icon: '🦾',
-    name: 'Der vergessene Roboter-Dschungel',
+    id: 'stadium',
+    icon: '🏟️',
+    name: 'Die geheime Champions-Arena',
     cost: 60,
-    desc: 'Zwischen Riesenfarnen leben antike Tier-Roboter aus einer anderen Zeit.',
-    secretMission: 'Geheim-Mission: Der Code des Dino-Roboters'
+    desc: 'Ein verstecktes Stadion in den Bergen, in dem nur die besten Teams antreten dürfen.',
+    secretMission: 'Geheim-Mission: Das Mitternachts-Turnier in der Berg-Arena'
   },
   {
     id: 'crystalcave',
     icon: '💎',
     name: 'Die Zeitreise-Kristallhöhle',
     cost: 80,
-    desc: 'Jeder Kristall in dieser Höhle öffnet ein Portal in eine andere Epoche.',
+    desc: 'Jeder Kristall in dieser Höhle öffnet ein Portal in eine spannende Epoche.',
     secretMission: 'Geheim-Mission: Wettlauf durch die Zeit-Portale'
   }
 ];
 
 let state = {
   apiKey: localStorage.getItem('adv_api_key') || '',
-  model: localStorage.getItem('adv_model') || 'gemini-3-flash-preview',
+  model: localStorage.getItem('adv_model') || 'gemini-3.8-flash',
   selectedPlayer: 'felix',
   storyTab: 'presets',
   displayedTopics: [],
@@ -997,7 +998,11 @@ let state = {
   progress: JSON.parse(localStorage.getItem('adv_progress') || '{"stars":{"felix":0,"benni":0,"olli":0,"team":0},"badges":[],"unlockedRegions":{"felix":[],"benni":[],"olli":[],"team":[]}}')
 };
 
-// Migration für bestehende Speicherstände ohne unlockedRegions
+if (state.model === 'gemini-2.5-flash' || state.model === 'gemini-2.5-flash-lite') {
+  state.model = 'gemini-3.8-flash';
+  localStorage.setItem('adv_model', state.model);
+}
+
 if (!state.progress.unlockedRegions) {
   state.progress.unlockedRegions = { felix: [], benni: [], olli: [], team: [] };
 }
@@ -1020,7 +1025,7 @@ function saveProgress() {
 }
 
 /* =========================================================================
-   AUTO-SAVE FUNKTIONEN (Zwischenspeicherung nach jedem Kapitel)
+   AUTO-SAVE FUNKTIONEN
    ========================================================================= */
 function saveCurrentAdventure() {
   const snapshot = {
@@ -1031,8 +1036,7 @@ function saveCurrentAdventure() {
     syllablesOn: state.syllablesOn,
     storyHistory: state.storyHistory,
     currentChapterData: state.currentChapterData,
-    activeThemeText: state.activeThemeText,
-    savedAt: new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })
+    activeThemeText: state.activeThemeText
   };
   localStorage.setItem('adv_autosave', JSON.stringify(snapshot));
 }
@@ -1310,9 +1314,29 @@ function startSecretMission(regionId) {
 }
 
 /* =========================================================================
-   GEMINI KI-STEUERUNG MIT AUTO-RETRY (503), TIMEOUT & MODELL-FALLBACK
+   INTELLIGENTE MODELL-KETTE (Qualitäts-Modelle zuerst, Lite nur im Notfall)
    ========================================================================= */
-async function fetchWithTimeout(url, options, timeoutMs = 20000) {
+function buildModelFallbackChain() {
+  const preferred = (state.model || 'gemini-3.8-flash').trim();
+  const strongModels = [
+    'gemini-3.8-flash',
+    'gemini-3.6-flash',
+    'gemini-3-flash-preview'
+  ];
+  const emergencyFallback = 'gemini-3.5-flash-lite';
+
+  if (preferred === emergencyFallback) {
+    return [emergencyFallback, ...strongModels];
+  }
+
+  return Array.from(new Set([
+    preferred,
+    ...strongModels,
+    emergencyFallback
+  ]));
+}
+
+async function fetchWithTimeout(url, options, timeoutMs = 12000) {
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -1328,45 +1352,47 @@ async function callGemini(promptText) {
     throw new Error('Bitte zuerst den Gemini API Key im Eltern-Setup eintragen.');
   }
 
-  const modelsToTry = Array.from(new Set([
-    state.model,
-    'gemini-3-flash-preview',
-    'gemini-2.5-flash',
-    'gemini-2.5-flash-lite'
-  ]));
-
+  const modelsToTry = buildModelFallbackChain();
   let lastError = null;
 
   for (let mIdx = 0; mIdx < modelsToTry.length; mIdx++) {
     const currentModel = modelsToTry[mIdx];
+    const maxAttempts = 2;
 
-    for (let attempt = 1; attempt <= 2; attempt++) {
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       try {
         if (mIdx > 0 || attempt > 1) {
-          document.getElementById('loading-sub').textContent = 'Verbindung wird optimiert...';
+          document.getElementById('loading-sub').textContent =
+            `Wechsle auf Ausweich-Erzähler (${currentModel})...`;
         }
 
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${currentModel}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(currentModel)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
         const response = await fetchWithTimeout(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             contents: [{ parts: [{ text: promptText }] }],
             generationConfig: {
-              temperature: 0.85,
               responseMimeType: "application/json"
             }
           })
-        }, 22000);
+        }, 12000);
 
         if (!response.ok) {
           const errText = await response.text();
           if (response.status === 401 || response.status === 403) {
             throw new Error('Ungültiger API-Key. Bitte im Eltern-Setup prüfen.');
           }
-          lastError = new Error(`Status ${response.status}: ${errText}`);
-          await new Promise(r => setTimeout(r, 1200));
-          continue;
+          if (response.status === 404 || response.status === 429) {
+            lastError = new Error(`Modell ${currentModel} nicht verfügbar (${response.status})`);
+            break;
+          }
+          lastError = new Error(`Server ausgelastet (${response.status})`);
+          if (attempt < maxAttempts) {
+            await new Promise(r => setTimeout(r, 1500));
+            continue;
+          }
+          break;
         }
 
         const data = await response.json();
@@ -1378,12 +1404,18 @@ async function callGemini(promptText) {
         if (err.message && err.message.includes('Ungültiger API-Key')) {
           throw err;
         }
-        await new Promise(r => setTimeout(r, 1000));
+        if (err.name === 'AbortError') {
+          lastError = new Error(`Zeitüberschreitung bei ${currentModel}`);
+          break;
+        }
+        if (attempt < maxAttempts) {
+          await new Promise(r => setTimeout(r, 1000));
+        }
       }
     }
   }
 
-  throw lastError || new Error('Die Server sind gerade stark ausgelastet. Bitte in ein paar Sekunden noch einmal tippen.');
+  throw lastError || new Error('Alle KI-Modelle sind gerade kurz ausgelastet. Bitte tippe gleich noch einmal.');
 }
 
 function getHeroDescription() {
@@ -1421,39 +1453,48 @@ async function generateChapter(chosenOption) {
     state.currentChapter === 1
       ? 'Euer Abenteuer beginnt gleich...'
       : `Kapitel ${state.currentChapter} wird geschrieben...`;
-  document.getElementById('loading-sub').textContent = 'Einen kleinen Moment Geduld';
+  document.getElementById('loading-sub').textContent = `Frage ${state.model}...`;
 
   const playerObj = PLAYERS.find(p => p.id === state.selectedPlayer);
   const itemsText = state.selectedItems.map(i => `${i.icon} ${i.name}`).join(', ');
   const isFinal = state.currentChapter === state.totalChapters;
 
+  const storyQualityRules = `
+QUALITÄTS- & HANDLUNGS-REGELN (SEHR WICHTIG!):
+- LOGISCHE, NACHVOLLZIEHBARE HANDLUNG: Alle Ereignisse, Hinweise und Gegenstandseinsätze müssen einen klaren, logischen Zusammenhang ergeben. Kein willkürlicher Quatsch, keine unlogischen Zufälle.
+- KEINE REINEN KÄMPFE: Verzichte auf unnötige Kämpfe oder Monster-Prügeleien. Setze stattdessen auf echtes Entdecken, clevere Rätsel, Spurenlesen, Teamwork oder spannende Sport- und Geschicklichkeits-Wettkämpfe (z. B. ein Fußballturnier, bei dem die Helden selbst als Spieler auf dem Platz stehen, ein Seifenkistenrennen oder eine Schatzsuche gegen ein faires Rivalen-Team).
+- NICHT ZU SIMPEL & ECHTE WENDUNGEN: Baue überraschende, aber nachvollziehbare Wendungen, kleine Hindernisse und Entscheidungen ein, bei denen die Helden wirklich nachdenken und ihre Rucksack-Gegenstände clever kombinieren müssen, statt dass sofort die erstbeste Lösung klappt.
+`;
+
   const readingRules = playerObj.firstReader
     ? `WICHTIG (ERSTLESER-MODUS 1. KLASSE):
-       - Schreibe extrem kurze, einfache Sätze (maximal 6 bis 9 Wörter pro Satz).
-       - Keine verschachtelten Nebensätze, keine schwierigen Fremdwörter.
-       - Textlänge pro Kapitel: ca. 55 bis 75 Wörter.
+       - Schreibe extrem kurze, klare Sätze (maximal 6 bis 9 Wörter pro Satz).
+       - Keine verschachtelten Nebensätze, keine schwierigen Fremdwörter, aber trotzdem eine pfiffige und logische Handlung!
+       - Textlänge pro Kapitel: ca. 60 bis 80 Wörter.
        - SILBEN-MARKIERUNG IM FELD "text": Trenne alle mehrsilbigen Wörter im Feld "text" durch einen senkrechten Strich "|" an den exakten deutschen Sprechsilben-Grenzen (Beispiel: "Fe|lix steht vor der al|ten Rit|ter|burg. In sei|nem Ruck|sack lie|gen tol|le Sa|chen."). Einsilbige Wörter und Satzzeichen bleiben unverändert!
        - Auch die Antwortmöglichkeiten (choices) dürfen jeweils nur ein kurzer Satz (max. 7 Wörter, ohne "|" Zeichen) sein.`
     : `LESE-NIVEAU (FORTGESCHRITTEN, 3./4. KLASSE):
-       - Spannender, witziger Abenteuer-Stil (wie Die drei ??? Kids / moderne Jugendbücher).
-       - Textlänge pro Kapitel: ca. 130 bis 170 Wörter. Keine "|" Trennzeichen verwenden.`;
+       - Spannender, cleverer und witziger Abenteuer-Stil (wie Die drei ??? oder moderne Jugendbücher) mit echter Tiefe und nachvollziehbarer Dramaturgie.
+       - Textlänge pro Kapitel: ca. 140 bis 185 Wörter. Keine "|" Trennzeichen verwenden.`;
 
   const historySummary = state.storyHistory.length > 0
     ? `Bisheriger Verlauf:\n${state.storyHistory.map((h, i) => `Kapitel ${i+1}: ${h.text.replace(/\|/g, '')} -> Entscheidung: ${h.choice || 'Finale'}`).join('\n')}`
     : 'Dies ist der Start der Geschichte.';
 
   const prompt = `
-Du bist ein spannender, humorvoller Kinderbuch-Autor.
+Du bist ein erstklassiger, einfallsreicher Kinder- und Jugendbuch-Autor.
 Hauptfigur(en): ${getHeroDescription()}.
 Setting/Idee: ${state.activeThemeText}.
-Rucksack-Gegenstände (müssen sinnvoll im Verlauf der Geschichte eingesetzt werden!): ${itemsText}.
+Rucksack-Gegenstände (müssen logisch und sinnvoll in die Handlung und Entscheidungen eingebunden werden!): ${itemsText}.
 Aktuelles Kapitel: ${state.currentChapter} von ${state.totalChapters}.
-${isFinal ? 'DIES IST DAS FINALE KAPITEL! Führe das Abenteuer zu einem glücklichen, spannenden Abschluss.' : 'Beende das Kapitel mit einer spannenden Situation und 3 verschiedenen Handlungsmöglichkeiten (A, B, C), bei denen die Rucksack-Gegenstände genutzt werden können.'}
+${isFinal ? 'DIES IST DAS FINALE KAPITEL! Löse alle offenen Hinweise logisch auf und führe das Abenteuer zu einem verdienten, spannenden Abschluss.' : 'Beende das Kapitel an einem spannenden Wendepunkt und biete 3 clevere, unterschiedliche Handlungsmöglichkeiten (A, B, C), bei denen Taktik, Rätsellösen oder die Rucksack-Gegenstände gefragt sind.'}
+
+${storyQualityRules}
 
 ${readingRules}
 
 ${historySummary}
-${chosenOption ? `Die Spieler haben gerade gewählt: "${chosenOption}". Knüpfe direkt daran an!` : ''}
+${chosenOption ? `Die Spieler haben gerade gewählt: "${chosenOption}". Knüpfe direkt und logisch daran an!` : ''}
 
 Antworte ausschließlich als gültiges JSON-Objekt mit genau diesem Schema:
 {
@@ -1477,7 +1518,7 @@ Antworte ausschließlich als gültiges JSON-Objekt mit genau diesem Schema:
   } catch (e) {
     alert('Fehler beim Laden der Geschichte: ' + e.message);
     if (state.currentChapter > 1 && state.currentChapterData) {
-      // Bei Abbruch mitten im Spiel bleibt das vorherige Kapitel erhalten!
+      state.currentChapter -= 1;
       renderChapter(state.currentChapterData, true);
     } else {
       showView('view-setup');
@@ -1523,7 +1564,6 @@ function renderChapter(data, isResumed) {
     `).join('');
   }
 
-  // Bei fortgesetztem Spielstand kurzer Timer (5 Sek.), sonst regulärer Lesetimer
   const waitSecs = isResumed ? 5 : (playerObj.firstReader ? 15 : 22);
   startReadingTimer(waitSecs);
 }
@@ -1685,7 +1725,6 @@ function evaluateQuiz() {
     if (quizAnswers[idx] === q.correctIndex) correct++;
   });
 
-  // Nach Abschluss des Final-Quiz wird der Auto-Save-Speicherstand gelöscht
   clearSavedAdventure();
 
   const playerObj = PLAYERS.find(p => p.id === state.selectedPlayer);
@@ -1733,15 +1772,48 @@ function showView(viewId) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+/* =========================================================================
+   ELTERN-SETUP MIT DROPDOWN-MENÜ
+   ========================================================================= */
 function openSettings() {
   document.getElementById('input-api-key').value = state.apiKey;
-  document.getElementById('input-model').value = state.model;
+  const selectEl = document.getElementById('select-model');
+  const customWrapper = document.getElementById('custom-model-wrapper');
+  const customInput = document.getElementById('input-custom-model');
+
+  if (PRESET_MODELS.includes(state.model)) {
+    selectEl.value = state.model;
+    customWrapper.classList.add('hidden');
+    customInput.value = '';
+  } else {
+    selectEl.value = '__custom__';
+    customWrapper.classList.remove('hidden');
+    customInput.value = state.model;
+  }
+
   document.getElementById('modal-settings').classList.add('open');
+}
+
+function handleModelDropdownChange() {
+  const selectEl = document.getElementById('select-model');
+  const customWrapper = document.getElementById('custom-model-wrapper');
+  if (selectEl.value === '__custom__') {
+    customWrapper.classList.remove('hidden');
+    document.getElementById('input-custom-model').focus();
+  } else {
+    customWrapper.classList.add('hidden');
+  }
 }
 
 function saveSettings() {
   state.apiKey = document.getElementById('input-api-key').value.trim();
-  state.model = document.getElementById('input-model').value.trim() || 'gemini-3-flash-preview';
+  const selectVal = document.getElementById('select-model').value;
+  if (selectVal === '__custom__') {
+    state.model = document.getElementById('input-custom-model').value.trim() || 'gemini-3.8-flash';
+  } else {
+    state.model = selectVal;
+  }
+
   localStorage.setItem('adv_api_key', state.apiKey);
   localStorage.setItem('adv_model', state.model);
   closeModals();
