@@ -33,11 +33,11 @@
       background-color: var(--bg-main);
       color: var(--text-light);
       line-height: 1.5;
-      padding-bottom: 40px;
+      padding-bottom: 44px;
     }
 
     .container {
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -192,10 +192,10 @@
       color: var(--text-muted);
     }
 
-    .player-stars {
-      font-size: 0.85rem;
+    .player-coins {
+      font-size: 0.88rem;
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .tabs {
@@ -305,21 +305,24 @@
       background: rgba(245, 158, 11, 0.14);
     }
 
-    .items-grid {
+    /* =====================================================================
+       PERSÖNLICHER SPIND & AUSRÜSTUNGS-LADEN
+       ===================================================================== */
+    .locker-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
 
     @media (max-width: 600px) {
-      .items-grid {
+      .locker-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
     .item-btn {
       background: rgba(255,255,255,0.05);
-      border: 2px solid transparent;
+      border: 2px solid rgba(255,255,255,0.08);
       color: var(--text-light);
       padding: 12px 10px;
       border-radius: 12px;
@@ -332,13 +335,7 @@
 
     .item-btn.selected {
       border-color: var(--accent);
-      background: rgba(245, 158, 11, 0.18);
-    }
-
-    .custom-item-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
+      background: rgba(245, 158, 11, 0.2);
     }
 
     .selected-backpack-preview {
@@ -350,7 +347,53 @@
       border-top: 1px solid rgba(255,255,255,0.08);
     }
 
-    /* SCHATZ- & KARTEN-RAUM */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 620px) {
+      .shop-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .shop-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shop-card.owned {
+      border-color: rgba(20, 184, 166, 0.45);
+      background: rgba(20, 184, 166, 0.08);
+    }
+
+    .wish-box {
+      margin-top: 18px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(20, 184, 166, 0.1));
+      border: 2px solid rgba(245, 158, 11, 0.4);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .wish-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       SCHATZ- & KARTEN-RAUM
+       ===================================================================== */
     .treasure-map-board {
       background: linear-gradient(160deg, #1b2838 0%, #0f172a 100%);
       border: 2px solid rgba(245, 158, 11, 0.35);
@@ -421,7 +464,9 @@
       color: var(--text-muted);
     }
 
-    /* LESE-ANSICHT */
+    /* =====================================================================
+       LESE-ANSICHT & VORLESE-BUTTONS FÜR ERSTLESER
+       ===================================================================== */
     .story-topbar {
       display: flex;
       justify-content: space-between;
@@ -505,7 +550,14 @@
       gap: 10px;
     }
 
+    .choice-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
     .choice-btn {
+      flex: 1;
       background: var(--bg-card);
       border: 2px solid rgba(255,255,255,0.14);
       color: var(--text-light);
@@ -541,6 +593,22 @@
       flex-shrink: 0;
     }
 
+    .tts-inline-btn {
+      background: rgba(245, 158, 11, 0.16);
+      border: 2px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      min-width: 52px;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tts-inline-btn:hover {
+      background: rgba(245, 158, 11, 0.3);
+    }
+
     .timer-box {
       margin-bottom: 12px;
       background: rgba(255,255,255,0.06);
@@ -572,9 +640,16 @@
       margin-bottom: 12px;
     }
 
+    .quiz-q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
     .quiz-q-title {
       font-weight: 700;
-      margin-bottom: 10px;
       font-size: 1.05rem;
     }
 
@@ -584,7 +659,14 @@
       gap: 8px;
     }
 
+    .quiz-opt-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
     .quiz-opt {
+      flex: 1;
       background: rgba(255,255,255,0.07);
       color: var(--text-light);
       padding: 11px 14px;
@@ -664,13 +746,16 @@
   <header>
     <div class="logo" style="cursor:pointer;" onclick="backToHome()">🧭 Abenteuer-Journal</div>
     <div class="header-actions">
-      <button class="btn-ghost" style="border: 1px solid rgba(245,158,11,0.4);" onclick="openTreasureMap()">🗺️ Schatzkarte</button>
+      <button class="btn-ghost" style="border: 1px solid rgba(20,184,166,0.5); color: #5eead4;" onclick="openShop()">🛒 Laden & Spind</button>
+      <button class="btn-ghost" style="border: 1px solid rgba(245,158,11,0.45);" onclick="openTreasureMap()">🗺️ Schatzkarte</button>
       <button class="btn-ghost" onclick="openTrophies()">🏆 Trophäen</button>
-      <button class="btn-ghost" onclick="openSettings()">⚙️ Eltern-Setup</button>
+      <button class="btn-ghost" onclick="openSettings()">⚙️ Setup</button>
     </div>
   </header>
 
-  <!-- ANSICHT 1: START & ABENTEUER-BAUKASTEN -->
+  <!-- =====================================================================
+       ANSICHT 1: START & ABENTEUER-BAUKASTEN
+       ===================================================================== -->
   <div id="view-setup">
     <div id="resume-banner" class="resume-banner hidden">
       <div>
@@ -683,14 +768,16 @@
       </div>
     </div>
 
+    <!-- 1. Spieler wählen -->
     <div class="card">
       <h2>1. Wer startet ins Abenteuer?</h2>
       <div class="player-grid" id="player-grid"></div>
       <div id="felix-info" class="hint hidden" style="color: #fde68a; margin-top: 10px;">
-        ✨ <strong>Erstlese-Modus aktiv:</strong> Extra große Schrift, kurze Sätze, Silben-Hilfe & einzelne Wörter zum Antippen!
+        ✨ <strong>Erstlese-Modus aktiv:</strong> Extra große Schrift, kurze Sätze, Silben-Hilfe & Vorlese-Buttons für Text und Antworten!
       </div>
     </div>
 
+    <!-- 2. Mission wählen -->
     <div class="card">
       <h2>2. Wähle eure Mission</h2>
       <div class="tabs">
@@ -708,43 +795,71 @@
 
       <div id="panel-keywords" class="hidden">
         <div class="keywords-grid">
-          <input type="text" id="kw1" placeholder="1. Wort (z.B. Fußball)" maxlength="25" />
-          <input type="text" id="kw2" placeholder="2. Wort (z.B. Geheimtür)" maxlength="25" />
+          <input type="text" id="kw1" placeholder="1. Wort (z.B. Detektiv)" maxlength="25" />
+          <input type="text" id="kw2" placeholder="2. Wort (z.B. Fußball)" maxlength="25" />
           <input type="text" id="kw3" placeholder="3. Wort (z.B. Baumhaus)" maxlength="25" />
         </div>
-        <div class="hint">Die KI baut aus euren drei Wörtern eine spannende, logische Geschichte!</div>
+        <div class="hint">Die KI baut aus euren drei Wörtern eine spannende Geschichte!</div>
       </div>
     </div>
 
+    <!-- 3. Rucksack aus dem eigenen Spind packen -->
     <div class="card">
-      <h2>3. Packt euren Rucksack (1 bis 3 Dinge · aktuell <span id="item-count">0</span>/3)</h2>
-      <div class="items-grid" id="items-grid"></div>
-
-      <div class="custom-item-row">
-        <input type="text" id="custom-item-input" placeholder="Oder eigenes Ding eintippen (z.B. Kuschel-Drache, Laserschwert)..." maxlength="30" onkeydown="if(event.key==='Enter') addCustomItem()" />
-        <button class="btn-ghost" style="white-space: nowrap; background: rgba(20,184,166,0.2); color: #5eead4;" onclick="addCustomItem()">➕ Einpacken</button>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+        <h2 style="margin: 0;">3. Dein Spind (<span id="locker-owner-name">Felix</span>) · Rucksack: <span id="item-count">0</span>/3</h2>
+        <button class="btn-ghost" style="background: rgba(20,184,166,0.18); color: #5eead4; font-size: 0.85rem;" onclick="openShop()">🛒 Neue Ausrüstung kaufen</button>
       </div>
+
+      <div class="locker-grid" id="locker-grid"></div>
 
       <div class="selected-backpack-preview" id="selected-backpack-preview"></div>
-
-      <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
-        <span class="hint">Ihr könnt direkt mit 1, 2 oder 3 Gegenständen loslegen!</span>
-        <button class="btn-ghost" onclick="shuffleItems()">🎲 Neue Vorschläge</button>
+      <div class="hint" style="margin-top: 8px;">
+        💡 Wähle 1 bis 3 Gegenstände aus deinem eigenen Spind. Neue Sachen kannst du im <strong>Laden</strong> mit Münzen kaufen!
       </div>
     </div>
 
+    <!-- 4. Länge wählen -->
     <div class="card">
       <h2>4. Wie lang soll das Abenteuer sein?</h2>
       <div class="length-toggle">
-        <button class="length-btn active" id="len-3" onclick="setLength(3)">⚡ Kurz (3 Kapitel · 10 ⭐)</button>
-        <button class="length-btn" id="len-5" onclick="setLength(5)">🗺️ Lang (5 Kapitel · 20 ⭐)</button>
+        <button class="length-btn active" id="len-3" onclick="setLength(3)">⚡ Kurz (3 Kapitel · 10 🪙)</button>
+        <button class="length-btn" id="len-5" onclick="setLength(5)">🗺️ Lang (5 Kapitel · 20 🪙)</button>
       </div>
     </div>
 
     <button class="btn-primary" id="btn-start" onclick="startAdventure()">🚀 Abenteuer starten!</button>
   </div>
 
-  <!-- ANSICHT 2: SCHATZ- & KARTEN-RAUM -->
+  <!-- =====================================================================
+       ANSICHT 2: AUSRÜSTUNGS-LADEN & PERSÖNLICHER SPIND
+       ===================================================================== -->
+  <div id="view-shop" class="hidden">
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <h2 style="margin: 0; color: #5eead4;">🛒 Ausrüstungs-Laden & Spind</h2>
+          <div class="hint" id="shop-player-status"></div>
+        </div>
+        <button class="btn-ghost" onclick="backToHome()">⬅ Zurück</button>
+      </div>
+
+      <div class="shop-grid" id="shop-items-grid"></div>
+
+      <!-- Wunsch-Gegenstand kaufen -->
+      <div class="wish-box">
+        <div style="font-weight: 800; color: #fde68a; font-size: 1.05rem;">✨ Wunsch-Gegenstand schmieden (15 🪙)</div>
+        <div class="hint">Du wünschst dir etwas ganz Bestimmtes für deinen Spind (z. B. <em>Turbo-Fußball</em>, <em>Unsichtbarkeits-Umhang</em> oder <em>Mini-Drache</em>)? Hier kannst du es dauerhaft kaufen!</div>
+        <div class="wish-row">
+          <input type="text" id="wish-item-input" style="flex: 1; min-width: 200px;" placeholder="Dein Wunsch-Gegenstand..." maxlength="28" onkeydown="if(event.key==='Enter') buyWishItem()" />
+          <button class="btn-primary" id="btn-buy-wish" style="width: auto; padding: 12px 18px;" onclick="buyWishItem()">🪙 Kaufen (15 🪙)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ANSICHT 3: SCHATZ- & KARTEN-RAUM
+       ===================================================================== -->
   <div id="view-map" class="hidden">
     <div class="treasure-map-board">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
@@ -758,14 +873,18 @@
     </div>
   </div>
 
-  <!-- ANSICHT 3: LADEBILDSCHIRM -->
+  <!-- =====================================================================
+       ANSICHT 4: LADEBILDSCHIRM
+       ===================================================================== -->
   <div id="view-loading" class="card loader hidden">
     <div class="spinner"></div>
     <div id="loading-text" style="font-size: 1.1rem; font-weight: 700;">Das Abenteuer wird geschrieben...</div>
     <div id="loading-sub" class="hint">Einen kleinen Moment Geduld</div>
   </div>
 
-  <!-- ANSICHT 4: KAPITEL LESEN & ENTSCHEIDEN -->
+  <!-- =====================================================================
+       ANSICHT 5: KAPITEL LESEN & ENTSCHEIDEN
+       ===================================================================== -->
   <div id="view-story" class="hidden">
     <div class="story-topbar">
       <div style="display: flex; align-items: center; gap: 8px;">
@@ -800,15 +919,17 @@
     </div>
 
     <div id="finale-container" class="hidden">
-      <button class="btn-primary" id="btn-to-quiz" onclick="startQuiz()">🏅 Zum Lese-Check & Sterne abholen!</button>
+      <button class="btn-primary" id="btn-to-quiz" onclick="startQuiz()">🏅 Zum Lese-Check & Münzen abholen!</button>
     </div>
   </div>
 
-  <!-- ANSICHT 5: LESE-CHECK (QUIZ) & BELOHNUNG -->
+  <!-- =====================================================================
+       ANSICHT 6: LESE-CHECK (QUIZ) & BELOHNUNG
+       ===================================================================== -->
   <div id="view-quiz" class="hidden">
     <div class="card">
       <h2>🧠 Kleiner Lese-Check</h2>
-      <p class="hint" style="margin-bottom: 14px;">Beantworte die Fragen zur Geschichte, um deine Sterne und das Abzeichen freizuschalten!</p>
+      <p class="hint" style="margin-bottom: 14px;">Beantworte die Fragen zur Geschichte, um deine Münzen und das Abzeichen freizuschalten!</p>
       <div id="quiz-questions"></div>
       <button class="btn-primary" onclick="evaluateQuiz()">✨ Antworten prüfen</button>
     </div>
@@ -821,17 +942,18 @@
       <p id="reward-sub" style="color: var(--text-muted); margin-bottom: 18px;"></p>
       <div id="reward-badge-box" style="background: rgba(245,158,11,0.15); border: 1px solid var(--accent); border-radius: 14px; padding: 14px; margin-bottom: 20px;">
         <div style="font-weight: 800; color: var(--accent); font-size: 1.1rem;" id="reward-badge-name"></div>
-        <div style="font-size: 0.9rem; margin-top: 4px;" id="reward-stars-earned"></div>
+        <div style="font-size: 0.95rem; margin-top: 4px; font-weight: 700;" id="reward-coins-earned"></div>
       </div>
       <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <button class="btn-teal" style="flex: 1;" onclick="openTreasureMap()">🗺️ Zur Schatzkarte</button>
-        <button class="btn-primary" style="flex: 1;" onclick="backToHome()">🏠 Zum Start</button>
+        <button class="btn-teal" style="flex: 1;" onclick="openShop()">🛒 Zum Ausrüstungs-Laden</button>
+        <button class="btn-ghost" style="flex: 1; border: 1px solid rgba(245,158,11,0.45);" onclick="openTreasureMap()">🗺️ Zur Schatzkarte</button>
+        <button class="btn-primary" style="flex: 1 1 100%;" onclick="backToHome()">🏠 Zum Start</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- MODAL: ELTERN-SETUP MIT DROPDOWN -->
+<!-- MODAL: ELTERN-SETUP -->
 <div class="modal-backdrop" id="modal-settings">
   <div class="modal">
     <h2>⚙️ Eltern-Setup</h2>
@@ -871,7 +993,7 @@
 <!-- MODAL: TROPHÄEN-SCHRANK -->
 <div class="modal-backdrop" id="modal-trophies">
   <div class="modal">
-    <h2>🏆 Trophäen & Sterne-Konto</h2>
+    <h2>🏆 Trophäen & Münz-Konto</h2>
     <div id="trophy-summary" style="margin-bottom: 14px;"></div>
     <h3 style="font-size: 1rem; margin-bottom: 8px;">Gesammelte Abzeichen:</h3>
     <div id="trophy-list"></div>
@@ -898,87 +1020,101 @@ const PLAYERS = [
 ];
 
 const ALL_TOPICS = [
-  { icon: '⚽', title: 'Das große Fußballturnier – Finale um den Pokal' },
-  { icon: '🕵️', title: 'Der Fall des verschwundenen Meisterschafts-Pokals' },
-  { icon: '🏎️', title: 'Das rasante Seifenkisten-Rennen am Waldberg' },
-  { icon: '🏰', title: 'Die geheime Kammer der alten Ritterburg' },
-  { icon: '🚀', title: 'Rätsel auf der Forschungs-Raumstation' },
-  { icon: '🦖', title: 'Spurensuche im geheimnisvollen Dino-Tal' },
-  { icon: '🎢', title: 'Geheime Hinweise im verlassenen Freizeitpark' },
-  { icon: '🌊', title: 'Expedition zur versunkenen Unterwasser-Station' },
-  { icon: '🏴‍☠️', title: 'Die verschlüsselte Schatzkarte am Leuchtturm' },
-  { icon: '🌲', title: 'Das Rätsel um das verschlossene Baumhaus' },
-  { icon: '🚴', title: 'Die große Fahrrad-Schnitzeljagd durch die Stadt' },
-  { icon: '🚂', title: 'Der geheimnisvolle Nachtzug ohne Fahrplan' }
+  { icon: '🚀', title: 'Die geheime Raumstation' },
+  { icon: '⚽', title: 'Der verschwundene Meisterschafts-Pokal' },
+  { icon: '🏰', title: 'Das Rätsel der alten Ritterburg' },
+  { icon: '🦖', title: 'Spuren im Dinosaurier-Tal' },
+  { icon: '🎢', title: 'Nachts im verlassenen Freizeitpark' },
+  { icon: '🌊', title: 'Die versunkene Unterwasser-Basis' },
+  { icon: '🕵️', title: 'Der Fall der unsichtbaren Diebe' },
+  { icon: '🌋', title: 'Expedition zur Vulkan-Insel' },
+  { icon: '🤖', title: 'Aufstand der verrückten Roboter' },
+  { icon: '🏴‍☠️', title: 'Die Schatzkarte des Piraten-Käpt’ns' },
+  { icon: '🌲', title: 'Das Baumhaus im Zauberwald' },
+  { icon: '🚂', title: 'Der Geisterzug um Mitternacht' }
 ];
 
-const ALL_ITEMS = [
-  { icon: '🔦', name: 'Mega-Taschenlampe' },
-  { icon: '🪝', name: 'Enterhaken-Seil' },
-  { icon: '📻', name: 'Profi-Funkgerät' },
-  { icon: '🥨', name: 'Laugenbrezel-Vorrat' },
-  { icon: '🧭', name: 'Präzisions-Kompass' },
-  { icon: '🚁', name: 'Mini-Kamera-Drohne' },
-  { icon: '🔧', name: 'Universal-Schraubenschlüssel' },
-  { icon: '🕶️', name: 'Nachtsicht-Brille' },
-  { icon: '🧪', name: 'Super-Kleber' },
-  { icon: '⚽', name: 'Profi-Matchball' },
-  { icon: '🗝️', name: 'Dietrich-Set' },
-  { icon: '🧲', name: 'Starker Teleskop-Magnet' },
-  { icon: '🔍', name: 'Detektiv-Lupe & UV-Licht' },
-  { icon: '⏱️', name: 'Stoppuhr & Maßband' }
+/* STARTER-AUSRÜSTUNG (Jeder startet mit genau diesen 2 simplen Dingen) */
+const STARTER_ITEMS = [
+  { id: 'stone',  icon: '🪨', name: 'Einfacher Stein' },
+  { id: 'string', icon: '🧵', name: 'Stück Schnur' }
 ];
 
+/* AUSRÜSTUNGS-LADEN (Freischaltbar mit verdienten Münzen) */
+const SHOP_ITEMS = [
+  { id: 'flashlight', icon: '🔦', name: 'Mega-Taschenlampe', cost: 10, desc: 'Leuchtet selbst die dunkelsten Geheimgänge aus.' },
+  { id: 'compass',    icon: '🧭', name: 'Magischer Kompass',  cost: 10, desc: 'Zeigt immer den Weg zum nächsten Hinweis.' },
+  { id: 'pretzel',    icon: '🥨', name: 'Laugenbrezel-Proviant', cost: 10, desc: 'Stärkt Abenteurer und lockt neugierige Tiere an.' },
+  { id: 'grappling',  icon: '🪝', name: 'Enterhaken-Seil',    cost: 20, desc: 'Perfekt für hohe Mauern, Schluchten und Baumhäuser.' },
+  { id: 'walkie',     icon: '📻', name: 'Profi-Funkgerät',    cost: 20, desc: 'Für geheime Funksprüche über weite Strecken.' },
+  { id: 'magnet',     icon: '🧲', name: 'Riesen-Magnet',      cost: 20, desc: 'Angelt verlorene Schlüssel aus tiefen Schächten.' },
+  { id: 'nightvision',icon: '🕶️', name: 'Nachtsicht-Brille',  cost: 30, desc: 'Damit sieht man im Stockdunkeln wie am Tag.' },
+  { id: 'skateboard', icon: '🛹', name: 'Turbo-Skateboard',   cost: 30, desc: 'Für rasante Verfolgungsjagden und Wettrennen.' },
+  { id: 'drone',      icon: '🚁', name: 'Mini-Kamera-Drohne', cost: 40, desc: 'Späht unbemerkt von oben alles aus.' },
+  { id: 'robopet',    icon: '🦾', name: 'Treuer Mini-Roboter', cost: 50, desc: 'Ein cleverer Gefährte, der knifflige Schlösser knackt.' }
+];
+
+const WISH_ITEM_COST = 15;
+
+/* SCHATZKARTEN-GEBIETE */
 const MAP_REGIONS = [
   {
     id: 'volcano',
     icon: '🌋',
     name: 'Die glühende Vulkan-Insel',
     cost: 20,
-    desc: 'Ein brodelnder Krater voller geheimer Lavatunnel und rätselhafter Kristalle.',
-    secretMission: 'Geheim-Mission: Das Rätsel der unterirdischen Lavatunnel'
+    desc: 'Ein brodelnder Krater voller geheimer Lavatunnel und Feuer-Kristalle.',
+    secretMission: 'Geheim-Mission: Das Herz des Feuer-Vulkans'
   },
   {
     id: 'reef',
     icon: '🐙',
     name: 'Das versunkene Geister-Riff',
     cost: 30,
-    desc: 'Tief unter dem Meer liegt ein altes Forschungsschiff mit verschlossenen Tresoren.',
-    secretMission: 'Geheim-Mission: Der Tresor des alten Forschungsschiffs'
+    desc: 'Tief unter dem Meer liegt ein altes Wrack mit leuchtenden Tiefsee-Wesen.',
+    secretMission: 'Geheim-Mission: Der Schatz des Riesen-Kraken'
   },
   {
     id: 'moonbase',
     icon: '🛸',
     name: 'Die geheime Mond-Basis Alpha',
     cost: 40,
-    desc: 'Auf der dunklen Seite des Mondes blinkt ein verschlüsseltes Notsignal.',
-    secretMission: 'Geheim-Mission: Das verschlüsselte Signal der Mond-Basis'
+    desc: 'Auf der dunklen Seite des Mondes blinkt ein rätselhaftes Notsignal.',
+    secretMission: 'Geheim-Mission: Rettungsflug zur Mond-Basis'
   },
   {
     id: 'cloudcastle',
     icon: '☁️',
     name: 'Die schwebende Wolken-Festung',
     cost: 50,
-    desc: 'Hoch über den Wolken warten knifflige Mechanik-Rätsel und eine alte Himmelskarte.',
-    secretMission: 'Geheim-Mission: Das Uhrenwerk der Wolken-Festung'
+    desc: 'Hoch über den Gewitterwolken bewachen Wind-Ritter eine uralte Himmelskarte.',
+    secretMission: 'Geheim-Mission: Das Geheimnis der Wolken-Festung'
   },
   {
-    id: 'stadium',
-    icon: '🏟️',
-    name: 'Die geheime Champions-Arena',
+    id: 'cyberjungle',
+    icon: '🦖',
+    name: 'Der vergessene Roboter-Dschungel',
     cost: 60,
-    desc: 'Ein verstecktes Stadion in den Bergen, in dem nur die besten Teams antreten dürfen.',
-    secretMission: 'Geheim-Mission: Das Mitternachts-Turnier in der Berg-Arena'
+    desc: 'Zwischen Riesenfarnen leben antike Tier-Roboter aus einer anderen Zeit.',
+    secretMission: 'Geheim-Mission: Der Code des Dino-Roboters'
   },
   {
     id: 'crystalcave',
     icon: '💎',
     name: 'Die Zeitreise-Kristallhöhle',
     cost: 80,
-    desc: 'Jeder Kristall in dieser Höhle öffnet ein Portal in eine spannende Epoche.',
+    desc: 'Jeder Kristall in dieser Höhle öffnet ein Portal in eine andere Epoche.',
     secretMission: 'Geheim-Mission: Wettlauf durch die Zeit-Portale'
   }
 ];
+
+function createDefaultLockers() {
+  const lockers = {};
+  PLAYERS.forEach(p => {
+    lockers[p.id] = STARTER_ITEMS.map(item => ({ ...item }));
+  });
+  return lockers;
+}
 
 let state = {
   apiKey: localStorage.getItem('adv_api_key') || '',
@@ -987,7 +1123,6 @@ let state = {
   storyTab: 'presets',
   displayedTopics: [],
   selectedTopic: null,
-  displayedItems: [],
   selectedItems: [],
   totalChapters: 3,
   currentChapter: 1,
@@ -995,16 +1130,31 @@ let state = {
   storyHistory: [],
   currentChapterData: null,
   activeThemeText: '',
-  progress: JSON.parse(localStorage.getItem('adv_progress') || '{"stars":{"felix":0,"benni":0,"olli":0,"team":0},"badges":[],"unlockedRegions":{"felix":[],"benni":[],"olli":[],"team":[]}}')
+  progress: JSON.parse(localStorage.getItem('adv_progress') || 'null') || {
+    stars: { felix: 0, benni: 0, olli: 0, team: 0 },
+    badges: [],
+    unlockedRegions: { felix: [], benni: [], olli: [], team: [] },
+    lockers: createDefaultLockers()
+  }
 };
+
+// Migration für bestehende Speicherstände
+if (!state.progress.unlockedRegions) {
+  state.progress.unlockedRegions = { felix: [], benni: [], olli: [], team: [] };
+}
+if (!state.progress.lockers) {
+  state.progress.lockers = createDefaultLockers();
+} else {
+  PLAYERS.forEach(p => {
+    if (!state.progress.lockers[p.id] || state.progress.lockers[p.id].length === 0) {
+      state.progress.lockers[p.id] = STARTER_ITEMS.map(item => ({ ...item }));
+    }
+  });
+}
 
 if (state.model === 'gemini-2.5-flash' || state.model === 'gemini-2.5-flash-lite') {
   state.model = 'gemini-3.8-flash';
   localStorage.setItem('adv_model', state.model);
-}
-
-if (!state.progress.unlockedRegions) {
-  state.progress.unlockedRegions = { felix: [], benni: [], olli: [], team: [] };
 }
 
 let timerInterval = null;
@@ -1012,7 +1162,6 @@ let timerInterval = null;
 window.addEventListener('DOMContentLoaded', () => {
   renderPlayers();
   shuffleTopics();
-  shuffleItems();
   selectPlayer('felix');
   checkSavedAdventure();
   if (!state.apiKey) {
@@ -1091,7 +1240,7 @@ function discardSavedAdventure() {
 }
 
 /* =========================================================================
-   STARTBILDSCHIRM & FLEXIBLER RUCKSACK
+   STARTBILDSCHIRM & PERSÖNLICHER SPIND
    ========================================================================= */
 function renderPlayers() {
   const grid = document.getElementById('player-grid');
@@ -1099,7 +1248,7 @@ function renderPlayers() {
     <button class="player-btn ${state.selectedPlayer === p.id ? 'active' : ''}" onclick="selectPlayer('${p.id}')">
       <span class="player-name">${p.name}</span>
       <span class="player-badge">${p.label}</span>
-      <span class="player-stars">⭐ ${state.progress.stars[p.id] || 0}</span>
+      <span class="player-coins">🪙 ${state.progress.stars[p.id] || 0} Münzen</span>
     </button>
   `).join('');
 }
@@ -1109,6 +1258,7 @@ function selectPlayer(id) {
   renderPlayers();
   const player = PLAYERS.find(p => p.id === id);
   const felixInfo = document.getElementById('felix-info');
+
   if (player.firstReader) {
     felixInfo.classList.remove('hidden');
     state.syllablesOn = true;
@@ -1117,7 +1267,64 @@ function selectPlayer(id) {
     felixInfo.classList.add('hidden');
     state.syllablesOn = false;
   }
+
+  // Rucksack beim Spielerwechsel aus dessen persönlichem Spind vorbefüllen (1. Item vorausgewählt)
+  const playerLocker = state.progress.lockers[id] || [];
+  state.selectedItems = playerLocker.length > 0 ? [{ ...playerLocker[0] }] : [];
+
+  renderLocker();
   shuffleTopics();
+}
+
+function renderLocker() {
+  const player = PLAYERS.find(p => p.id === state.selectedPlayer);
+  const lockerItems = state.progress.lockers[state.selectedPlayer] || [];
+
+  document.getElementById('locker-owner-name').textContent = player.name;
+  document.getElementById('item-count').textContent = state.selectedItems.length;
+
+  document.getElementById('locker-grid').innerHTML = lockerItems.map((item, idx) => {
+    const isSelected = state.selectedItems.some(i => i.name === item.name);
+    return `
+      <button class="item-btn ${isSelected ? 'selected' : ''}" onclick="toggleLockerItem(${idx})">
+        <span style="font-size:1.35rem;">${item.icon}</span>
+        <span>${item.name}</span>
+      </button>
+    `;
+  }).join('');
+
+  const preview = document.getElementById('selected-backpack-preview');
+  if (state.selectedItems.length === 0) {
+    preview.innerHTML = '<span class="hint">Rucksack ist noch leer – tippe oben 1 bis 3 Gegenstände aus deinem Spind an!</span>';
+  } else {
+    preview.innerHTML = state.selectedItems.map((item, idx) => `
+      <span class="backpack-chip" style="cursor:pointer;" onclick="removeSelectedItem(${idx})" title="Antippen zum Ablegen">
+        ${item.icon} ${item.name} ✖
+      </span>
+    `).join('');
+  }
+}
+
+function toggleLockerItem(idx) {
+  const lockerItems = state.progress.lockers[state.selectedPlayer] || [];
+  const item = lockerItems[idx];
+  if (!item) return;
+
+  const exists = state.selectedItems.findIndex(i => i.name === item.name);
+  if (exists >= 0) {
+    state.selectedItems.splice(exists, 1);
+  } else {
+    if (state.selectedItems.length >= 3) {
+      state.selectedItems.shift();
+    }
+    state.selectedItems.push({ ...item });
+  }
+  renderLocker();
+}
+
+function removeSelectedItem(idx) {
+  state.selectedItems.splice(idx, 1);
+  renderLocker();
 }
 
 function switchStoryTab(tab) {
@@ -1164,76 +1371,109 @@ function selectTopic(idx) {
   renderTopics();
 }
 
-function shuffleItems() {
-  const shuffled = [...ALL_ITEMS].sort(() => 0.5 - Math.random());
-  state.displayedItems = shuffled.slice(0, 9);
-  renderItems();
-}
-
-function renderItems() {
-  const grid = document.getElementById('items-grid');
-  document.getElementById('item-count').textContent = state.selectedItems.length;
-  grid.innerHTML = state.displayedItems.map((item, idx) => {
-    const isSelected = state.selectedItems.some(i => i.name === item.name);
-    return `
-      <button class="item-btn ${isSelected ? 'selected' : ''}" onclick="toggleItem(${idx})">
-        <span style="font-size:1.3rem;">${item.icon}</span>
-        <span>${item.name}</span>
-      </button>
-    `;
-  }).join('');
-
-  const preview = document.getElementById('selected-backpack-preview');
-  if (state.selectedItems.length === 0) {
-    preview.innerHTML = '<span class="hint">Rucksack ist noch leer – tippe 1 bis 3 Gegenstände an oder schreibe selbst einen hinein.</span>';
-  } else {
-    preview.innerHTML = state.selectedItems.map((item, idx) => `
-      <span class="backpack-chip" style="cursor:pointer;" onclick="removeSelectedItem(${idx})" title="Antippen zum Entfernen">
-        ${item.icon} ${item.name} ✖
-      </span>
-    `).join('');
-  }
-}
-
-function toggleItem(idx) {
-  const item = state.displayedItems[idx];
-  const exists = state.selectedItems.findIndex(i => i.name === item.name);
-  if (exists >= 0) {
-    state.selectedItems.splice(exists, 1);
-  } else {
-    if (state.selectedItems.length >= 3) {
-      state.selectedItems.shift();
-    }
-    state.selectedItems.push(item);
-  }
-  renderItems();
-}
-
-function addCustomItem() {
-  const input = document.getElementById('custom-item-input');
-  const val = input.value.trim();
-  if (!val) return;
-  if (state.selectedItems.some(i => i.name.toLowerCase() === val.toLowerCase())) {
-    input.value = '';
-    return;
-  }
-  if (state.selectedItems.length >= 3) {
-    state.selectedItems.shift();
-  }
-  state.selectedItems.push({ icon: '🎒', name: val });
-  input.value = '';
-  renderItems();
-}
-
-function removeSelectedItem(idx) {
-  state.selectedItems.splice(idx, 1);
-  renderItems();
-}
-
 function setLength(len) {
   state.totalChapters = len;
   document.getElementById('len-3').classList.toggle('active', len === 3);
   document.getElementById('len-5').classList.toggle('active', len === 5);
+}
+
+/* =========================================================================
+   AUSRÜSTUNGS-LADEN & WUNSCH-GEGENSTAND KAUFEN
+   ========================================================================= */
+function openShop() {
+  window.speechSynthesis.cancel();
+  showView('view-shop');
+  renderShop();
+}
+
+function renderShop() {
+  const player = PLAYERS.find(p => p.id === state.selectedPlayer);
+  const currentCoins = state.progress.stars[state.selectedPlayer] || 0;
+  const lockerItems = state.progress.lockers[state.selectedPlayer] || [];
+
+  document.getElementById('shop-player-status').innerHTML =
+    `Spind & Laden von <strong>${player.name}</strong> · Dein Guthaben: <strong style="color:var(--accent);">🪙 ${currentCoins} Münzen</strong>`;
+
+  document.getElementById('btn-buy-wish').disabled = currentCoins < WISH_ITEM_COST;
+
+  document.getElementById('shop-items-grid').innerHTML = SHOP_ITEMS.map(item => {
+    const isOwned = lockerItems.some(l => l.id === item.id || l.name.toLowerCase() === item.name.toLowerCase());
+    const canAfford = currentCoins >= item.cost;
+
+    return `
+      <div class="shop-card ${isOwned ? 'owned' : ''}">
+        <div>
+          <div style="font-weight: 800; font-size: 1rem;">${item.icon} ${item.name}</div>
+          <div class="hint" style="margin-top: 3px;">${item.desc}</div>
+        </div>
+        <div style="flex-shrink: 0;">
+          ${isOwned
+            ? `<span style="color: #5eead4; font-weight: 800; font-size: 0.88rem;">✅ Im Spind</span>`
+            : `<button class="btn-primary" style="padding: 9px 14px; font-size: 0.9rem; width: auto;" ${canAfford ? '' : 'disabled'} onclick="buyShopItem('${item.id}')">
+                🪙 ${item.cost}
+               </button>`
+          }
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function buyShopItem(itemId) {
+  const item = SHOP_ITEMS.find(i => i.id === itemId);
+  if (!item) return;
+
+  const currentCoins = state.progress.stars[state.selectedPlayer] || 0;
+  const lockerItems = state.progress.lockers[state.selectedPlayer] || [];
+  if (currentCoins < item.cost) return;
+  if (lockerItems.some(l => l.id === item.id)) return;
+
+  state.progress.stars[state.selectedPlayer] = currentCoins - item.cost;
+  lockerItems.push({ id: item.id, icon: item.icon, name: item.name });
+
+  if (state.selectedItems.length < 3) {
+    state.selectedItems.push({ id: item.id, icon: item.icon, name: item.name });
+  }
+
+  saveProgress();
+  renderPlayers();
+  renderLocker();
+  renderShop();
+}
+
+function buyWishItem() {
+  const input = document.getElementById('wish-item-input');
+  const name = input.value.trim();
+  if (!name) {
+    alert('Schreibe zuerst deinen Wunsch-Gegenstand in das Feld!');
+    return;
+  }
+
+  const currentCoins = state.progress.stars[state.selectedPlayer] || 0;
+  if (currentCoins < WISH_ITEM_COST) {
+    alert(`Du brauchst ${WISH_ITEM_COST} Münzen für einen Wunsch-Gegenstand!`);
+    return;
+  }
+
+  const lockerItems = state.progress.lockers[state.selectedPlayer] || [];
+  if (lockerItems.some(l => l.name.toLowerCase() === name.toLowerCase())) {
+    alert('Diesen Gegenstand hast du bereits in deinem Spind!');
+    return;
+  }
+
+  state.progress.stars[state.selectedPlayer] = currentCoins - WISH_ITEM_COST;
+  const newItem = { id: 'wish_' + Date.now(), icon: '✨', name };
+  lockerItems.push(newItem);
+
+  if (state.selectedItems.length < 3) {
+    state.selectedItems.push({ ...newItem });
+  }
+
+  input.value = '';
+  saveProgress();
+  renderPlayers();
+  renderLocker();
+  renderShop();
 }
 
 /* =========================================================================
@@ -1247,15 +1487,15 @@ function openTreasureMap() {
 
 function renderTreasureMap() {
   const player = PLAYERS.find(p => p.id === state.selectedPlayer);
-  const currentStars = state.progress.stars[state.selectedPlayer] || 0;
+  const currentCoins = state.progress.stars[state.selectedPlayer] || 0;
   const unlockedList = state.progress.unlockedRegions[state.selectedPlayer] || [];
 
   document.getElementById('map-player-status').innerHTML =
-    `Schatzkarte von <strong>${player.name}</strong> · Verfügbare Sterne: <strong style="color:var(--accent);">⭐ ${currentStars}</strong>`;
+    `Schatzkarte von <strong>${player.name}</strong> · Verfügbare Münzen: <strong style="color:var(--accent);">🪙 ${currentCoins}</strong>`;
 
   document.getElementById('map-regions-grid').innerHTML = MAP_REGIONS.map(region => {
     const isUnlocked = unlockedList.includes(region.id);
-    const canAfford = currentStars >= region.cost;
+    const canAfford = currentCoins >= region.cost;
 
     return `
       <div class="map-region ${isUnlocked ? 'unlocked' : ''}">
@@ -1265,7 +1505,7 @@ function renderTreasureMap() {
             <div>
               <div class="region-title">${region.name}</div>
               <div style="font-size:0.8rem; color:${isUnlocked ? '#5eead4' : '#f59e0b'}; font-weight:700;">
-                ${isUnlocked ? '✅ Gebiet erforscht!' : `🔒 Freischalten für ${region.cost} ⭐`}
+                ${isUnlocked ? '✅ Gebiet erforscht!' : `🔒 Freischalten für ${region.cost} 🪙`}
               </div>
             </div>
           </div>
@@ -1275,7 +1515,7 @@ function renderTreasureMap() {
           ${isUnlocked
             ? `<button class="btn-teal" style="width:100%; font-size:0.9rem;" onclick="startSecretMission('${region.id}')">🚀 ${region.secretMission}</button>`
             : `<button class="btn-primary" style="padding:10px; font-size:0.92rem;" ${canAfford ? '' : 'disabled'} onclick="unlockRegion('${region.id}')">
-                ${canAfford ? `✨ Jetzt freischalten (${region.cost} ⭐)` : `Noch ${region.cost - currentStars} ⭐ sammeln`}
+                ${canAfford ? `✨ Jetzt freischalten (${region.cost} 🪙)` : `Noch ${region.cost - currentCoins} 🪙 sammeln`}
                </button>`
           }
         </div>
@@ -1287,10 +1527,10 @@ function renderTreasureMap() {
 function unlockRegion(regionId) {
   const region = MAP_REGIONS.find(r => r.id === regionId);
   if (!region) return;
-  const currentStars = state.progress.stars[state.selectedPlayer] || 0;
-  if (currentStars < region.cost) return;
+  const currentCoins = state.progress.stars[state.selectedPlayer] || 0;
+  if (currentCoins < region.cost) return;
 
-  state.progress.stars[state.selectedPlayer] = currentStars - region.cost;
+  state.progress.stars[state.selectedPlayer] = currentCoins - region.cost;
   if (!state.progress.unlockedRegions[state.selectedPlayer].includes(regionId)) {
     state.progress.unlockedRegions[state.selectedPlayer].push(regionId);
   }
@@ -1314,7 +1554,7 @@ function startSecretMission(regionId) {
 }
 
 /* =========================================================================
-   INTELLIGENTE MODELL-KETTE (Qualitäts-Modelle zuerst, Lite nur im Notfall)
+   INTELLIGENTE MODELL-KETTE
    ========================================================================= */
 function buildModelFallbackChain() {
   const preferred = (state.model || 'gemini-3.8-flash').trim();
@@ -1379,7 +1619,6 @@ async function callGemini(promptText) {
         }, 12000);
 
         if (!response.ok) {
-          const errText = await response.text();
           if (response.status === 401 || response.status === 403) {
             throw new Error('Ungültiger API-Key. Bitte im Eltern-Setup prüfen.');
           }
@@ -1437,7 +1676,7 @@ function buildThemeDescription() {
 
 async function startAdventure() {
   if (state.selectedItems.length < 1 || state.selectedItems.length > 3) {
-    alert('Bitte packt mindestens 1 (und maximal 3) Gegenstände in euren Rucksack!');
+    alert('Bitte wähle mindestens 1 (und maximal 3) Gegenstände aus deinem Spind aus!');
     return;
   }
 
@@ -1459,42 +1698,37 @@ async function generateChapter(chosenOption) {
   const itemsText = state.selectedItems.map(i => `${i.icon} ${i.name}`).join(', ');
   const isFinal = state.currentChapter === state.totalChapters;
 
-  const storyQualityRules = `
-QUALITÄTS- & HANDLUNGS-REGELN (SEHR WICHTIG!):
-- LOGISCHE, NACHVOLLZIEHBARE HANDLUNG: Alle Ereignisse, Hinweise und Gegenstandseinsätze müssen einen klaren, logischen Zusammenhang ergeben. Kein willkürlicher Quatsch, keine unlogischen Zufälle.
-- KEINE REINEN KÄMPFE: Verzichte auf unnötige Kämpfe oder Monster-Prügeleien. Setze stattdessen auf echtes Entdecken, clevere Rätsel, Spurenlesen, Teamwork oder spannende Sport- und Geschicklichkeits-Wettkämpfe (z. B. ein Fußballturnier, bei dem die Helden selbst als Spieler auf dem Platz stehen, ein Seifenkistenrennen oder eine Schatzsuche gegen ein faires Rivalen-Team).
-- NICHT ZU SIMPEL & ECHTE WENDUNGEN: Baue überraschende, aber nachvollziehbare Wendungen, kleine Hindernisse und Entscheidungen ein, bei denen die Helden wirklich nachdenken und ihre Rucksack-Gegenstände clever kombinieren müssen, statt dass sofort die erstbeste Lösung klappt.
-`;
-
   const readingRules = playerObj.firstReader
     ? `WICHTIG (ERSTLESER-MODUS 1. KLASSE):
-       - Schreibe extrem kurze, klare Sätze (maximal 6 bis 9 Wörter pro Satz).
-       - Keine verschachtelten Nebensätze, keine schwierigen Fremdwörter, aber trotzdem eine pfiffige und logische Handlung!
-       - Textlänge pro Kapitel: ca. 60 bis 80 Wörter.
+       - Schreibe extrem kurze, einfache Sätze (maximal 6 bis 9 Wörter pro Satz).
+       - Keine verschachtelten Nebensätze, keine schwierigen Fremdwörter.
+       - Textlänge pro Kapitel: ca. 55 bis 75 Wörter.
        - SILBEN-MARKIERUNG IM FELD "text": Trenne alle mehrsilbigen Wörter im Feld "text" durch einen senkrechten Strich "|" an den exakten deutschen Sprechsilben-Grenzen (Beispiel: "Fe|lix steht vor der al|ten Rit|ter|burg. In sei|nem Ruck|sack lie|gen tol|le Sa|chen."). Einsilbige Wörter und Satzzeichen bleiben unverändert!
        - Auch die Antwortmöglichkeiten (choices) dürfen jeweils nur ein kurzer Satz (max. 7 Wörter, ohne "|" Zeichen) sein.`
     : `LESE-NIVEAU (FORTGESCHRITTEN, 3./4. KLASSE):
-       - Spannender, cleverer und witziger Abenteuer-Stil (wie Die drei ??? oder moderne Jugendbücher) mit echter Tiefe und nachvollziehbarer Dramaturgie.
-       - Textlänge pro Kapitel: ca. 140 bis 185 Wörter. Keine "|" Trennzeichen verwenden.`;
+       - Spannender, witziger Abenteuer-Stil (wie Die drei ??? Kids / moderne Jugendbücher).
+       - Textlänge pro Kapitel: ca. 130 bis 170 Wörter. Keine "|" Trennzeichen verwenden.`;
 
   const historySummary = state.storyHistory.length > 0
     ? `Bisheriger Verlauf:\n${state.storyHistory.map((h, i) => `Kapitel ${i+1}: ${h.text.replace(/\|/g, '')} -> Entscheidung: ${h.choice || 'Finale'}`).join('\n')}`
     : 'Dies ist der Start der Geschichte.';
 
   const prompt = `
-Du bist ein erstklassiger, einfallsreicher Kinder- und Jugendbuch-Autor.
+Du bist ein spannender, humorvoller Kinderbuch-Autor.
 Hauptfigur(en): ${getHeroDescription()}.
 Setting/Idee: ${state.activeThemeText}.
-Rucksack-Gegenstände (müssen logisch und sinnvoll in die Handlung und Entscheidungen eingebunden werden!): ${itemsText}.
+Rucksack-Gegenstände (müssen kreativ, clever und sinnvoll im Verlauf der Geschichte eingesetzt werden – auch einfache Dinge wie ein Stein oder eine Schnur!): ${itemsText}.
 Aktuelles Kapitel: ${state.currentChapter} von ${state.totalChapters}.
-${isFinal ? 'DIES IST DAS FINALE KAPITEL! Löse alle offenen Hinweise logisch auf und führe das Abenteuer zu einem verdienten, spannenden Abschluss.' : 'Beende das Kapitel an einem spannenden Wendepunkt und biete 3 clevere, unterschiedliche Handlungsmöglichkeiten (A, B, C), bei denen Taktik, Rätsellösen oder die Rucksack-Gegenstände gefragt sind.'}
 
-${storyQualityRules}
+WICHTIGE ERZÄHL-REGELN:
+- Fokus auf cleveres Kombinieren, logische Rätsel, Spurenlesen, Entdecken, geheime Mechanismen, Teamwork oder sportliche/geschickliche Wettkämpfe.
+- Vermeide reine Hau-drauf-Kämpfe oder Monster-Prügeleien.
+${isFinal ? '- DIES IST DAS FINALE KAPITEL! Führe das Abenteuer zu einem glücklichen, cleveren Abschluss.' : '- Beende das Kapitel mit einer spannenden Situation und 3 verschiedenen Handlungsmöglichkeiten (A, B, C), bei denen die Rucksack-Gegenstände genutzt werden können.'}
 
 ${readingRules}
 
 ${historySummary}
-${chosenOption ? `Die Spieler haben gerade gewählt: "${chosenOption}". Knüpfe direkt und logisch daran an!` : ''}
+${chosenOption ? `Die Spieler haben gerade gewählt: "${chosenOption}". Knüpfe direkt daran an!` : ''}
 
 Antworte ausschließlich als gültiges JSON-Objekt mit genau diesem Schema:
 {
@@ -1531,6 +1765,7 @@ function renderChapter(data, isResumed) {
   showView('view-story');
 
   const playerObj = PLAYERS.find(p => p.id === state.selectedPlayer);
+  const isFirstReader = playerObj.firstReader;
   const isFinal = state.currentChapter === state.totalChapters;
 
   document.getElementById('chapter-indicator').textContent = `Kapitel ${state.currentChapter} von ${state.totalChapters}`;
@@ -1540,11 +1775,14 @@ function renderChapter(data, isResumed) {
   document.getElementById('story-title').textContent = data.title.replace(/\|/g, '');
 
   const textEl = document.getElementById('story-text');
-  textEl.classList.toggle('first-reader', playerObj.firstReader);
-  document.getElementById('tap-word-hint').classList.toggle('hidden', !playerObj.firstReader);
+  textEl.classList.toggle('first-reader', isFirstReader);
+
+  // Komplettes Vorlesen & Wort-Antipp-Hilfe NUR im Erstlese-Modus anzeigen!
+  document.getElementById('btn-tts').classList.toggle('hidden', !isFirstReader);
+  document.getElementById('tap-word-hint').classList.toggle('hidden', !isFirstReader);
 
   updateSyllableButton();
-  renderFormattedStoryText(data.text);
+  renderFormattedStoryText(data.text, isFirstReader);
 
   const choicesCont = document.getElementById('choices-container');
   const finaleCont = document.getElementById('finale-container');
@@ -1556,19 +1794,25 @@ function renderChapter(data, isResumed) {
     choicesCont.classList.remove('hidden');
     finaleCont.classList.add('hidden');
     const letters = ['A', 'B', 'C'];
-    document.getElementById('choices-list').innerHTML = data.choices.map((c, idx) => `
-      <button class="choice-btn ${playerObj.firstReader ? 'first-reader-choice' : ''}" disabled onclick="chooseOption(${idx})">
-        <span class="choice-letter">${letters[idx]}</span>
-        <span>${c.replace(/\|/g, '')}</span>
-      </button>
-    `).join('');
+    document.getElementById('choices-list').innerHTML = data.choices.map((c, idx) => {
+      const cleanChoice = c.replace(/\|/g, '');
+      return `
+        <div class="choice-row">
+          <button class="choice-btn ${isFirstReader ? 'first-reader-choice' : ''}" disabled onclick="chooseOption(${idx})">
+            <span class="choice-letter">${letters[idx]}</span>
+            <span>${cleanChoice}</span>
+          </button>
+          ${isFirstReader ? `<button class="tts-inline-btn" type="button" title="Antwort vorlesen" onclick="speakText(${JSON.stringify(cleanChoice)})">🔊</button>` : ''}
+        </div>
+      `;
+    }).join('');
   }
 
-  const waitSecs = isResumed ? 5 : (playerObj.firstReader ? 15 : 22);
+  const waitSecs = isResumed ? 5 : (isFirstReader ? 15 : 22);
   startReadingTimer(waitSecs);
 }
 
-function renderFormattedStoryText(rawText) {
+function renderFormattedStoryText(rawText, isFirstReader) {
   const textEl = document.getElementById('story-text');
   const tokens = rawText.split(/(\s+)/);
 
@@ -1593,15 +1837,19 @@ function renderFormattedStoryText(rawText) {
       }
     }
 
-    return `${prefix}<span class="word-tap" onclick="speakWord('${cleanWord.replace(/'/g, "\\'")}')">${renderedWord}</span>${suffix}`;
+    if (isFirstReader) {
+      return `${prefix}<span class="word-tap" onclick="speakWord('${cleanWord.replace(/'/g, "\\'")}')">${renderedWord}</span>${suffix}`;
+    }
+    return `${prefix}${renderedWord}${suffix}`;
   }).join('');
 }
 
 function toggleSyllables() {
   state.syllablesOn = !state.syllablesOn;
   updateSyllableButton();
+  const playerObj = PLAYERS.find(p => p.id === state.selectedPlayer);
   if (state.currentChapterData) {
-    renderFormattedStoryText(state.currentChapterData.text);
+    renderFormattedStoryText(state.currentChapterData.text, playerObj.firstReader);
   }
 }
 
@@ -1618,8 +1866,19 @@ function speakWord(word) {
   window.speechSynthesis.speak(utter);
 }
 
+function speakText(text) {
+  if (!text) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'de-DE';
+  utter.rate = 0.9;
+  window.speechSynthesis.speak(utter);
+}
+
 function readFullChapter() {
-  if (!state.currentChapterData) return;
+  const playerObj = PLAYERS.find(p => p.id === state.selectedPlayer);
+  if (!playerObj.firstReader || !state.currentChapterData) return;
+
   if (window.speechSynthesis.speaking) {
     window.speechSynthesis.cancel();
     return;
@@ -1681,28 +1940,42 @@ function abortAdventure() {
 }
 
 /* =========================================================================
-   QUIZ & BELOHNUNG
+   QUIZ & BELOHNUNG (INKL. VORLESE-BUTTONS IM ERSTLESER-MODUS)
    ========================================================================= */
 let quizAnswers = [];
 
 function startQuiz() {
   window.speechSynthesis.cancel();
   showView('view-quiz');
+  const playerObj = PLAYERS.find(p => p.id === state.selectedPlayer);
+  const isFirstReader = playerObj.firstReader;
   const questions = state.currentChapterData.quiz || [];
   quizAnswers = new Array(questions.length).fill(null);
 
-  document.getElementById('quiz-questions').innerHTML = questions.map((q, qIdx) => `
-    <div class="quiz-q">
-      <div class="quiz-q-title">${qIdx + 1}. ${q.question.replace(/\|/g, '')}</div>
-      <div class="quiz-options">
-        ${q.options.map((opt, oIdx) => `
-          <button class="quiz-opt" id="q-${qIdx}-o-${oIdx}" onclick="selectQuizOption(${qIdx}, ${oIdx})">
-            ${opt.replace(/\|/g, '')}
-          </button>
-        `).join('')}
+  document.getElementById('quiz-questions').innerHTML = questions.map((q, qIdx) => {
+    const cleanQ = q.question.replace(/\|/g, '');
+    return `
+      <div class="quiz-q">
+        <div class="quiz-q-header">
+          <div class="quiz-q-title">${qIdx + 1}. ${cleanQ}</div>
+          ${isFirstReader ? `<button class="tts-inline-btn" style="min-width:44px; padding:6px;" type="button" title="Frage vorlesen" onclick="speakText(${JSON.stringify(cleanQ)})">🔊</button>` : ''}
+        </div>
+        <div class="quiz-options">
+          ${q.options.map((opt, oIdx) => {
+            const cleanOpt = opt.replace(/\|/g, '');
+            return `
+              <div class="quiz-opt-row">
+                <button class="quiz-opt" id="q-${qIdx}-o-${oIdx}" onclick="selectQuizOption(${qIdx}, ${oIdx})">
+                  ${cleanOpt}
+                </button>
+                ${isFirstReader ? `<button class="tts-inline-btn" style="min-width:44px; padding:6px;" type="button" title="Antwort vorlesen" onclick="speakText(${JSON.stringify(cleanOpt)})">🔊</button>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
       </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 function selectQuizOption(qIdx, oIdx) {
@@ -1734,14 +2007,14 @@ function evaluateQuiz() {
   showView('view-reward');
 
   if (passed) {
-    const earnedStars = state.totalChapters === 5 ? 20 : 10;
-    state.progress.stars[state.selectedPlayer] = (state.progress.stars[state.selectedPlayer] || 0) + earnedStars;
+    const earnedCoins = state.totalChapters === 5 ? 20 : 10;
+    state.progress.stars[state.selectedPlayer] = (state.progress.stars[state.selectedPlayer] || 0) + earnedCoins;
     const badgeTitle = (state.currentChapterData.badgeName || 'Mutiger Entdecker').replace(/\|/g, '');
     state.progress.badges.unshift({
       player: playerObj.name,
       badge: badgeTitle,
       date: new Date().toLocaleDateString('de-DE'),
-      stars: earnedStars
+      stars: earnedCoins
     });
     saveProgress();
 
@@ -1750,23 +2023,24 @@ function evaluateQuiz() {
     document.getElementById('reward-sub').textContent = `Du hast ${correct} von ${questions.length} Fragen richtig beantwortet.`;
     document.getElementById('reward-badge-box').classList.remove('hidden');
     document.getElementById('reward-badge-name').textContent = `🏅 Abzeichen: ${badgeTitle}`;
-    document.getElementById('reward-stars-earned').textContent = `+${earnedStars} Sterne für ${playerObj.name}!`;
+    document.getElementById('reward-coins-earned').textContent = `+${earnedCoins} Münzen 🪙 für ${playerObj.name}!`;
   } else {
     document.getElementById('reward-icon').textContent = '📖';
     document.getElementById('reward-heading').textContent = 'Fast geschafft!';
-    document.getElementById('reward-sub').textContent = `Du hattest ${correct} von ${questions.length} Fragen richtig. Lies beim nächsten Mal noch etwas genauer, dann gibt es die vollen Sterne!`;
+    document.getElementById('reward-sub').textContent = `Du hattest ${correct} von ${questions.length} Fragen richtig. Lies beim nächsten Mal noch etwas genauer, dann gibt es die vollen Münzen!`;
     document.getElementById('reward-badge-box').classList.add('hidden');
   }
 }
 
 function backToHome() {
   renderPlayers();
+  renderLocker();
   checkSavedAdventure();
   showView('view-setup');
 }
 
 function showView(viewId) {
-  ['view-setup', 'view-map', 'view-loading', 'view-story', 'view-quiz', 'view-reward'].forEach(id => {
+  ['view-setup', 'view-shop', 'view-map', 'view-loading', 'view-story', 'view-quiz', 'view-reward'].forEach(id => {
     document.getElementById(id).classList.toggle('hidden', id !== viewId);
   });
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1823,7 +2097,7 @@ function openTrophies() {
   const sumHtml = PLAYERS.map(p => `
     <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.08);">
       <span><strong>${p.name}</strong> (${p.label})</span>
-      <span style="color:var(--accent); font-weight:800;">⭐ ${state.progress.stars[p.id] || 0} Sterne</span>
+      <span style="color:var(--accent); font-weight:800;">🪙 ${state.progress.stars[p.id] || 0} Münzen</span>
     </div>
   `).join('');
   document.getElementById('trophy-summary').innerHTML = sumHtml;
@@ -1837,7 +2111,7 @@ function openTrophies() {
             <div style="font-weight:700;">🏅 ${b.badge}</div>
             <div class="hint">${b.player} · ${b.date}</div>
           </div>
-          <div style="color:var(--accent); font-weight:700;">+${b.stars} ⭐</div>
+          <div style="color:var(--accent); font-weight:700;">+${b.stars} 🪙</div>
         </div>
       `).join('');
 
@@ -1845,14 +2119,15 @@ function openTrophies() {
 }
 
 function resetProgress() {
-  if (confirm('Wirklich alle Sterne, Abzeichen und freigeschalteten Schatzkarten-Gebiete zurücksetzen?')) {
+  if (confirm('Wirklich alle Münzen, Abzeichen, Spind-Gegenstände und freigeschalteten Schatzkarten-Gebiete zurücksetzen?')) {
     state.progress = {
       stars: { felix: 0, benni: 0, olli: 0, team: 0 },
       badges: [],
-      unlockedRegions: { felix: [], benni: [], olli: [], team: [] }
+      unlockedRegions: { felix: [], benni: [], olli: [], team: [] },
+      lockers: createDefaultLockers()
     };
     saveProgress();
-    renderPlayers();
+    selectPlayer(state.selectedPlayer);
     openTrophies();
   }
 }
